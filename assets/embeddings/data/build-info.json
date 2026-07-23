@@ -1,0 +1,74 @@
+{
+  "version": 2,
+  "generated_at": "2026-07-23T02:04:33Z",
+  "config": {
+    "model": "clip",
+    "preprocessing": "standard"
+  },
+  "source": {
+    "objects_dir": "/home/workdog/Documents/github/pmcarchive/pmcarchive-embeddings-prototype/objects",
+    "metadata_csv": "/home/workdog/Documents/github/pmcarchive/pmcarchive-embeddings-prototype/_data/cb-pmcarchive.csv"
+  },
+  "counts": {
+    "images_found": 179,
+    "metadata_rows": 197,
+    "embeddings_built": 179,
+    "skipped_images": 13,
+    "unmatched_metadata_rows": 0
+  },
+  "unmatched_metadata_filenames": [],
+  "skipped": [
+    {
+      "filename": "10091",
+      "reason": "missing object file: objects/10091.png"
+    },
+    {
+      "filename": "10092",
+      "reason": "missing object file: objects/10092.png"
+    },
+    {
+      "filename": "10094",
+      "reason": "missing object file: objects/10094.png"
+    },
+    {
+      "filename": "10095",
+      "reason": "missing object file: objects/10095.png"
+    },
+    {
+      "filename": "10096",
+      "reason": "missing object file: objects/10096.png"
+    },
+    {
+      "filename": "10097",
+      "reason": "missing object file: objects/10097.png"
+    },
+    {
+      "filename": "10098",
+      "reason": "missing object file: objects/10098.png"
+    },
+    {
+      "filename": "10099",
+      "reason": "missing object file: objects/10099.png"
+    },
+    {
+      "filename": "10102",
+      "reason": "missing object file: objects/10102.png"
+    },
+    {
+      "filename": "10103",
+      "reason": "missing object file: objects/10103.png"
+    },
+    {
+      "filename": "10104",
+      "reason": "missing object file: objects/10104.png"
+    },
+    {
+      "filename": "10105",
+      "reason": "missing object file: objects/10105.png"
+    },
+    {
+      "filename": "10106",
+      "reason": "missing object file: objects/10106.png"
+    }
+  ]
+}
