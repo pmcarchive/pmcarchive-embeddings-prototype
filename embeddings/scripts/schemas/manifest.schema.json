@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.org/schemas/manifest.schema.json",
   "title": "ManifestArtifact",
-  "description": "Build configuration export read by the search page. Row i of embeddings.bin belongs to filenames[i].",
+  "description": "Build configuration export read by the search page. Row i of embeddings.bin belongs to objectids[i] (and filenames[i]).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "generated_at", "library", "model", "preprocessing", "embeddings", "filenames", "score_calibration", "top_k", "self_check", "text_search"],
+  "required": ["version", "generated_at", "library", "model", "preprocessing", "embeddings", "objectids", "filenames", "score_calibration", "top_k", "self_check", "text_search"],
   "properties": {
     "version": { "const": 2 },
     "generated_at": { "type": "string", "format": "date-time" },
@@ -42,6 +42,10 @@
         "scale": { "const": 127 },
         "normalized": { "const": "l2" }
       }
+    },
+    "objectids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
     },
     "filenames": {
       "type": "array",

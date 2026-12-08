@@ -416,6 +416,34 @@ export function topK(scores, k) {
 }
 
 /**
+ * Indices of the top-k distinct parent records, descending by each record's
+ * highest-scoring image variant. Compound objects with multiple embedded child
+ * views are scored at image level and deduplicated by `recordIds[row]`
+ * (`parentid || objectid`), keeping the best-matching child view per record.
+ */
+export function topKGrouped(scores, recordIds, k) {
+  if (recordIds.length !== scores.length) {
+    throw new Error(`recordIds length ${recordIds.length} does not match scores length ${scores.length}`);
+  }
+  const order = Array.from(scores.keys());
+  order.sort((a, b) => scores[b] - scores[a] || a - b);
+  const seen = new Set();
+  const bestRows = [];
+  for (const row of order) {
+    const recordId = recordIds[row];
+    if (seen.has(recordId)) {
+      continue;
+    }
+    seen.add(recordId);
+    bestRows.push(row);
+    if (bestRows.length >= k) {
+      break;
+    }
+  }
+  return bestRows;
+}
+
+/**
  * Map a raw cosine score to a 0–100 display percentage using the collection's
  * build-time calibration (floor = low percentile of pairwise similarities).
  */

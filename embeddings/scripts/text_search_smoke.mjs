@@ -21,7 +21,7 @@ import {
   loadTextEmbedder,
   embedText,
   scoreAll,
-  topK,
+  topKGrouped,
 } from "../../assets/embeddings/embedding-core.mjs";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -49,7 +49,16 @@ if (!manifest.text_search?.available && !manifest.model?.key) {
 
 const blob = new Int8Array(readFileSync(join(DATA_DIR, "embeddings.bin")).buffer.slice(0));
 const index = JSON.parse(readFileSync(join(DATA_DIR, "index.json"), "utf8"));
-const titleByFilename = new Map(index.items.map((item) => [item.filename, item.title || item.filename]));
+const useObjectIds =
+  Array.isArray(manifest.objectids) && manifest.objectids.length === manifest.embeddings.count;
+const rowKeys = useObjectIds ? manifest.objectids : manifest.filenames;
+const itemByKey = new Map(
+  index.items.map((item) => [useObjectIds ? item.objectid : item.filename, item]),
+);
+const rowRecordIds = rowKeys.map((key) => {
+  const item = itemByKey.get(key);
+  return item?.parentid || item?.objectid || key;
+});
 
 const queries = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_QUERIES;
 
@@ -60,10 +69,12 @@ const textEmbedder = await loadTextEmbedder(transformers, manifest.model.key);
 for (const query of queries) {
   const vector = await embedText(textEmbedder, query);
   const scores = scoreAll(vector, blob, manifest.embeddings.count, manifest.model.dim);
-  const rows = topK(scores, TOP_N);
+  const rows = topKGrouped(scores, rowRecordIds, TOP_N);
   console.log(`\n"${query}"`);
   for (const row of rows) {
-    const filename = manifest.filenames[row];
-    console.log(`  ${scores[row].toFixed(4)}  ${filename}  ${titleByFilename.get(filename) ?? ""}`);
+    const key = rowKeys[row];
+    const item = itemByKey.get(key);
+    const label = item?.parentid ? `${item.objectid} (parent: ${item.parentid})` : key;
+    console.log(`  ${scores[row].toFixed(4)}  ${label.padEnd(26)}  ${item?.title ?? ""}`);
   }
 }

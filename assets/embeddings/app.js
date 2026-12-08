@@ -22,7 +22,7 @@ import {
   embedText,
   syntheticProbeImage,
   scoreAll,
-  topK,
+  topKGrouped,
   calibratedPercent,
   QUANT_SCALE,
 } from "./embedding-core.mjs";
@@ -65,7 +65,11 @@ const resultsGrid = document.getElementById("rl-results");
 let manifest = null;
 let modelSpec = null;
 let blob = null;
-let indexByFilename = new Map();
+let indexByKey = new Map();
+let rowKeys = [];
+let rowRecordIds = [];
+let variantCountByRecord = new Map();
+let distinctRecordCount = 0;
 let artifactsLoaded = false;
 let imageEmbedder = null;
 let textEmbedder = null;
@@ -199,7 +203,23 @@ async function loadArtifacts() {
     return;
   }
   const indexJson = await fetchJson(`${DATA_BASE}index.json`);
-  indexByFilename = new Map(indexJson.items.map((item) => [item.filename, item]));
+  const useObjectIds =
+    Array.isArray(manifest.objectids) && manifest.objectids.length === manifest.embeddings.count;
+  rowKeys = useObjectIds ? manifest.objectids : manifest.filenames;
+  indexByKey = new Map(
+    indexJson.items.map((item) => [useObjectIds ? item.objectid : item.filename, item]),
+  );
+
+  // Build per-row parent record IDs (parentid || objectid) so compound items
+  // score at image-variant level and deduplicate by parent record in results.
+  variantCountByRecord = new Map();
+  rowRecordIds = rowKeys.map((key) => {
+    const item = indexByKey.get(key);
+    const recordId = item?.parentid || item?.objectid || key;
+    variantCountByRecord.set(recordId, (variantCountByRecord.get(recordId) || 0) + 1);
+    return recordId;
+  });
+  distinctRecordCount = variantCountByRecord.size;
 
   const binResponse = await fetch(`${DATA_BASE}${manifest.embeddings.file}`);
   if (!binResponse.ok) {
@@ -252,11 +272,17 @@ function computeScores(queryVector) {
 }
 
 function rankMatches(scores, calibration) {
-  return topK(scores, manifest.top_k).map((row) => ({
-    filename: manifest.filenames[row],
-    score: scores[row],
-    percent: calibratedPercent(scores[row], calibration),
-  }));
+  return topKGrouped(scores, rowRecordIds, manifest.top_k).map((row) => {
+    const key = rowKeys[row];
+    const recordId = rowRecordIds[row];
+    return {
+      key,
+      recordId,
+      variantCount: variantCountByRecord.get(recordId) || 1,
+      score: scores[row],
+      percent: calibratedPercent(scores[row], calibration),
+    };
+  });
 }
 
 function perQueryCalibration(scores) {
@@ -434,12 +460,18 @@ function setMode(mode) {
 
 function renderResults(matches, elapsedMs, badgeLabel = "match") {
   resultsGrid.replaceChildren();
-  resultsMeta.textContent = `Top ${matches.length} of ${manifest.embeddings.count} images in ${elapsedMs.toFixed(0)} ms.`;
+  const imageCount = manifest.embeddings.count;
+  const scopeLabel =
+    distinctRecordCount > 0 && distinctRecordCount < imageCount
+      ? `${distinctRecordCount} records (${imageCount} images)`
+      : `${imageCount} images`;
+  resultsMeta.textContent = `Top ${matches.length} of ${scopeLabel} in ${elapsedMs.toFixed(0)} ms.`;
 
   for (const match of matches) {
-    const item = indexByFilename.get(match.filename) || {
-      filename: match.filename,
-      image_path: `objects/${match.filename}`,
+    const item = indexByKey.get(match.key) || {
+      objectid: match.key,
+      filename: match.key,
+      image_path: `objects/${match.key}`,
     };
     const itemUrl = resolveItemUrl(item);
 
@@ -451,7 +483,7 @@ function renderResults(matches, elapsedMs, badgeLabel = "match") {
 
     const img = document.createElement("img");
     img.src = resolveAssetUrl(item.thumb_path || item.image_path);
-    img.alt = item.title || item.filename;
+    img.alt = item.title || item.filename || item.objectid;
     img.loading = "lazy";
     img.className = "card-img-top object-fit-contain bg-body-tertiary";
     img.style.height = "140px";
@@ -459,23 +491,36 @@ function renderResults(matches, elapsedMs, badgeLabel = "match") {
     const body = document.createElement("div");
     body.className = "card-body p-2";
 
+    const badges = document.createElement("div");
+    badges.className = "d-flex flex-wrap align-items-center gap-1 mb-1";
+
     const badge = document.createElement("span");
-    badge.className = "badge text-bg-primary mb-1";
+    badge.className = "badge text-bg-primary";
     badge.textContent = `${match.percent.toFixed(0)}% ${badgeLabel}`;
+    badges.appendChild(badge);
+
+    if (match.variantCount > 1) {
+      const variantBadge = document.createElement("span");
+      variantBadge.className = "badge text-bg-light border text-body-secondary";
+      variantBadge.textContent = `${match.variantCount} views`;
+      variantBadge.title = "Matched the closest image view on this multi-image record";
+      badges.appendChild(variantBadge);
+    }
 
     const title = document.createElement("h3");
     title.className = "card-title fs-6 mb-1";
+    const displayTitle = item.title || item.filename || item.objectid;
     if (itemUrl) {
       const titleLink = document.createElement("a");
       titleLink.href = itemUrl;
       titleLink.className = "link-dark text-decoration-none";
-      titleLink.textContent = item.title || item.filename;
+      titleLink.textContent = displayTitle;
       title.appendChild(titleLink);
     } else {
-      title.textContent = item.title || item.filename;
+      title.textContent = displayTitle;
     }
 
-    body.append(badge, title);
+    body.append(badges, title);
 
     const links = document.createElement("div");
     links.className = "d-flex flex-wrap gap-2 small";

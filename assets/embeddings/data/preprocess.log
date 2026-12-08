@@ -1,25 +1,14 @@
-generated_at=2026-07-23T02:04:33Z
+generated_at=2026-12-08T23:29:59Z
 model=clip (Xenova/clip-vit-base-patch32)
 preprocessing=standard
-images_found=179
-metadata_rows=197
-non_image_rows_filtered=5
-embeddings_built=179
-skipped_images=13
+images_found=212
+remote_images_cached=212
+remote_images_downloaded=0
+remote_images_failed=0
+metadata_rows=219
+non_image_rows_filtered=7
+embeddings_built=212
+distinct_records=204
+skipped_images=0
 unmatched_metadata_rows=0
-
-skipped_images_detail:
-- 10091: missing object file: objects/10091.png
-- 10092: missing object file: objects/10092.png
-- 10094: missing object file: objects/10094.png
-- 10095: missing object file: objects/10095.png
-- 10096: missing object file: objects/10096.png
-- 10097: missing object file: objects/10097.png
-- 10098: missing object file: objects/10098.png
-- 10099: missing object file: objects/10099.png
-- 10102: missing object file: objects/10102.png
-- 10103: missing object file: objects/10103.png
-- 10104: missing object file: objects/10104.png
-- 10105: missing object file: objects/10105.png
-- 10106: missing object file: objects/10106.png
 

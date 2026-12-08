@@ -14,8 +14,10 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["filename", "image_path", "item_url"],
+        "required": ["objectid", "filename", "image_path", "item_url"],
         "properties": {
+          "objectid": { "type": "string", "minLength": 1 },
+          "parentid": { "type": "string", "minLength": 1 },
           "filename": { "type": "string", "minLength": 1 },
           "image_path": { "type": "string", "minLength": 1 },
           "item_url": { "type": "string", "minLength": 1 },

@@ -54,6 +54,8 @@ Reviewing the current prototype (`embeddings/scripts/build_embeddings.mjs`, `ass
 
 ## Phase 1: Remote Image Fetching, Caching & Build Ingestion
 
+- status: completed (2026-12-08)
+
 **Goal**: Make `rake build_embeddings` work seamlessly with full URL `object_location` values while keeping the repository lightweight and rebuilds fast.
 
 - **Row selection rule (clean CollectionBuilder contract)**:
@@ -75,6 +77,8 @@ Reviewing the current prototype (`embeddings/scripts/build_embeddings.mjs`, `ass
 ---
 
 ## Phase 2: Compound Object Support & Parent-Aware Ranking
+
+- status: completed (2026-12-08)
 
 **Goal**: Embed every individual `image` child variant cleanly (relying on the simplified metadata contract), link directly to the parent item page, and deduplicate multi-view records in search results.
 

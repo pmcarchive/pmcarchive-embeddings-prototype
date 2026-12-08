@@ -1,1257 +1,1717 @@
 {
   "version": 2,
-  "generated_at": "2026-07-23T02:04:33Z",
+  "generated_at": "2026-12-08T23:29:59Z",
   "items": [
     {
+      "objectid": "10041",
       "filename": "10041.png",
-      "image_path": "objects/10041.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10041.png",
       "item_url": "/items/10041.html",
-      "thumb_path": "objects/10041.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10041.png",
       "title": "Ernest Rosenthal"
     },
     {
+      "objectid": "10042",
       "filename": "10042.png",
-      "image_path": "objects/10042.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10042.png",
       "item_url": "/items/10042.html",
-      "thumb_path": "objects/10042.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10042.png",
       "title": "Jeff Ruocco"
     },
     {
-      "filename": "10043.png",
-      "image_path": "objects/10043.png",
-      "item_url": "/items/10043.html",
-      "thumb_path": "objects/10043.png",
-      "title": "David Salgado"
-    },
-    {
+      "objectid": "10043-00",
       "filename": "10043-00.png",
-      "image_path": "objects/10043-00.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10043-00.png",
       "item_url": "/items/10043.html#10043-00",
-      "thumb_path": "objects/10043-00.png",
+      "parentid": "10043",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10043-00.png",
       "title": "David Salgado"
     },
     {
+      "objectid": "10043-01",
       "filename": "10043-01.png",
-      "image_path": "objects/10043-01.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10043-01.png",
       "item_url": "/items/10043.html#10043-01",
-      "thumb_path": "objects/10043-01.png",
+      "parentid": "10043",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10043-01.png",
       "title": "David Salgado"
     },
     {
+      "objectid": "10044",
       "filename": "10044.png",
-      "image_path": "objects/10044.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10044.png",
       "item_url": "/items/10044.html",
-      "thumb_path": "objects/10044.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10044.png",
       "title": "Maurice Sanchez"
     },
     {
+      "objectid": "10045",
       "filename": "10045.png",
-      "image_path": "objects/10045.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10045.png",
       "item_url": "/items/10045.html",
-      "thumb_path": "objects/10045.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10045.png",
       "title": "Richard Shore"
     },
     {
+      "objectid": "10046",
       "filename": "10046.png",
-      "image_path": "objects/10046.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10046.png",
       "item_url": "/items/10046.html",
-      "thumb_path": "objects/10046.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10046.png",
       "title": "Daniel \"Dan\" Socha"
     },
     {
+      "objectid": "10047",
       "filename": "10047.png",
-      "image_path": "objects/10047.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10047.png",
       "item_url": "/items/10047.html",
-      "thumb_path": "objects/10047.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10047.png",
       "title": "Emiliano Sorini"
     },
     {
+      "objectid": "10048",
       "filename": "10048.png",
-      "image_path": "objects/10048.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10048.png",
       "item_url": "/items/10048.html",
-      "thumb_path": "objects/10048.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10048.png",
       "title": "Donn Steward"
     },
     {
+      "objectid": "10049",
       "filename": "10049.png",
-      "image_path": "objects/10049.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10049.png",
       "item_url": "/items/10049.html",
-      "thumb_path": "objects/10049.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10049.png",
       "title": "Mary Sundstrum"
     },
     {
+      "objectid": "10050",
       "filename": "10050.png",
-      "image_path": "objects/10050.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10050.png",
       "item_url": "/items/10050.html",
-      "thumb_path": "objects/10050.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10050.png",
       "title": "Peder Talbert"
     },
     {
+      "objectid": "10051",
       "filename": "10051.png",
-      "image_path": "objects/10051.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10051.png",
       "item_url": "/items/10051.html",
-      "thumb_path": "objects/10051.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10051.png",
       "title": "Larry Thomas"
     },
     {
+      "objectid": "10052",
       "filename": "10052.png",
-      "image_path": "objects/10052.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10052.png",
       "item_url": "/items/10052.html",
-      "thumb_path": "objects/10052.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10052.png",
       "title": "Emil Weddige"
     },
     {
+      "objectid": "10053",
       "filename": "10053.png",
-      "image_path": "objects/10053.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10053.png",
       "item_url": "/items/10053.html",
-      "thumb_path": "objects/10053.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10053.png",
       "title": "John Will"
     },
     {
+      "objectid": "10054",
       "filename": "10054.png",
-      "image_path": "objects/10054.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10054.png",
       "item_url": "/items/10054.html",
-      "thumb_path": "objects/10054.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10054.png",
       "title": "Theo Wujcik"
     },
     {
+      "objectid": "10055",
       "filename": "10055.png",
-      "image_path": "objects/10055.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10055.png",
       "item_url": "/items/10055.html",
-      "thumb_path": "objects/10055.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10055.png",
       "title": "Joseph \"Joe\" Zirker"
     },
     {
+      "objectid": "10056",
       "filename": "10056.png",
-      "image_path": "objects/10056.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10056.png",
       "item_url": "/items/10056.html",
-      "thumb_path": "objects/10056.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10056.png",
       "title": "Wayne Kline"
     },
     {
+      "objectid": "10057",
       "filename": "10057.png",
-      "image_path": "objects/10057.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10057.png",
       "item_url": "/items/10057.html",
-      "thumb_path": "objects/10057.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10057.png",
       "title": "Catherine Kirsch Kuhn"
     },
     {
+      "objectid": "10058",
       "filename": "10058.jpg",
-      "image_path": "objects/10058.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10058.jpg",
       "item_url": "/items/10058.html",
-      "thumb_path": "objects/10058.jpg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10058.jpg",
       "title": "Bill Lagattuta"
     },
     {
+      "objectid": "10059",
       "filename": "10059.png",
-      "image_path": "objects/10059.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10059.png",
       "item_url": "/items/10059.html",
-      "thumb_path": "objects/10059.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10059.png",
       "title": "William Law III"
     },
     {
+      "objectid": "10060",
       "filename": "10060.png",
-      "image_path": "objects/10060.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10060.png",
       "item_url": "/items/10060.html",
-      "thumb_path": "objects/10060.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10060.png",
       "title": "Nebojša Lazić"
     },
     {
+      "objectid": "10061",
       "filename": "10061.png",
-      "image_path": "objects/10061.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10061.png",
       "item_url": "/items/10061.html",
-      "thumb_path": "objects/10061.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10061.png",
       "title": "Kathleen Leavitt"
     },
     {
+      "objectid": "10062",
       "filename": "10062.png",
-      "image_path": "objects/10062.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10062.png",
       "item_url": "/items/10062.html",
-      "thumb_path": "objects/10062.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10062.png",
       "title": "Jong-Won Lee"
     },
     {
+      "objectid": "10063",
       "filename": "10063.png",
-      "image_path": "objects/10063.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10063.png",
       "item_url": "/items/10063.html",
-      "thumb_path": "objects/10063.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10063.png",
       "title": "Beth Lovendusky"
     },
     {
+      "objectid": "10064",
       "filename": "10064.png",
-      "image_path": "objects/10064.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10064.png",
       "item_url": "/items/10064.html",
-      "thumb_path": "objects/10064.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10064.png",
       "title": "Serge Lozingot"
     },
     {
+      "objectid": "10065",
       "filename": "10065.png",
-      "image_path": "objects/10065.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10065.png",
       "item_url": "/items/10065.html",
-      "thumb_path": "objects/10065.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10065.png",
       "title": "John Maggio"
     },
     {
+      "objectid": "10066",
       "filename": "10066.png",
-      "image_path": "objects/10066.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10066.png",
       "item_url": "/items/10066.html",
-      "thumb_path": "objects/10066.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10066.png",
       "title": "Julie Maher"
     },
     {
+      "objectid": "10067",
       "filename": "10067.png",
-      "image_path": "objects/10067.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10067.png",
       "item_url": "/items/10067.html",
-      "thumb_path": "objects/10067.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10067.png",
       "title": "Toby Michel"
     },
     {
+      "objectid": "10068",
       "filename": "10068.png",
-      "image_path": "objects/10068.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10068.png",
       "item_url": "/items/10068.html",
-      "thumb_path": "objects/10068.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10068.png",
       "title": "Jean Milant"
     },
     {
+      "objectid": "10069",
       "filename": "10069.png",
-      "image_path": "objects/10069.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10069.png",
       "item_url": "/items/10069.html",
-      "thumb_path": "objects/10069.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10069.png",
       "title": "Ko Muto"
     },
     {
+      "objectid": "10070",
       "filename": "10070.png",
-      "image_path": "objects/10070.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10070.png",
       "item_url": "/items/10070.html",
-      "thumb_path": "objects/10070.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10070.png",
       "title": "Veda Ozelle"
     },
     {
+      "objectid": "10071",
       "filename": "10071.png",
-      "image_path": "objects/10071.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10071.png",
       "item_url": "/items/10071.html",
-      "thumb_path": "objects/10071.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10071.png",
       "title": "Bruce Porter"
     },
     {
+      "objectid": "10072",
       "filename": "10072.png",
-      "image_path": "objects/10072.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10072.png",
       "item_url": "/items/10072.html",
-      "thumb_path": "objects/10072.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10072.png",
       "title": "Tom Pruitt"
     },
     {
+      "objectid": "10073",
       "filename": "10073.png",
-      "image_path": "objects/10073.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10073.png",
       "item_url": "/items/10073.html",
-      "thumb_path": "objects/10073.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10073.png",
       "title": "Margaret Raab"
     },
     {
+      "objectid": "10074",
       "filename": "10074.png",
-      "image_path": "objects/10074.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10074.png",
       "item_url": "/items/10074.html",
-      "thumb_path": "objects/10074.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10074.png",
       "title": "Paul Rangell"
     },
     {
+      "objectid": "10075",
       "filename": "10075.png",
-      "image_path": "objects/10075.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10075.png",
       "item_url": "/items/10075.html",
-      "thumb_path": "objects/10075.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10075.png",
       "title": "Charles Ringness"
     },
     {
+      "objectid": "10076",
       "filename": "10076.png",
-      "image_path": "objects/10076.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10076.png",
       "item_url": "/items/10076.html",
-      "thumb_path": "objects/10076.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10076.png",
       "title": "Cole Rogers"
     },
     {
+      "objectid": "10077",
       "filename": "10077.png",
-      "image_path": "objects/10077.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10077.png",
       "item_url": "/items/10077.html",
-      "thumb_path": "objects/10077.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10077.png",
       "title": "Jeffrey ‘Jeff’ Ryan"
     },
     {
+      "objectid": "10078",
       "filename": "10078.png",
-      "image_path": "objects/10078.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10078.png",
       "item_url": "/items/10078.html",
-      "thumb_path": "objects/10078.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10078.png",
       "title": "Maria Schleiner"
     },
     {
+      "objectid": "10079",
       "filename": "10079.png",
-      "image_path": "objects/10079.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10079.png",
       "item_url": "/items/10079.html",
-      "thumb_path": "objects/10079.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10079.png",
       "title": "Ben Adams"
     },
     {
+      "objectid": "10080",
       "filename": "10080.png",
-      "image_path": "objects/10080.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10080.png",
       "item_url": "/items/10080.html",
-      "thumb_path": "objects/10080.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10080.png",
       "title": "David Afsah-Mohallatee"
     },
     {
+      "objectid": "10003",
       "filename": "10003.jpg",
-      "image_path": "objects/10003.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10003.jpg",
       "item_url": "/items/10003.html",
-      "thumb_path": "objects/10003.jpg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10003.jpg",
       "title": "Graphicstudio USF"
     },
     {
+      "objectid": "10081",
       "filename": "10081.png",
-      "image_path": "objects/10081.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10081.png",
       "item_url": "/items/10081.html",
-      "thumb_path": "objects/10081.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10081.png",
       "title": "Conrad Schwable"
     },
     {
+      "objectid": "10082",
       "filename": "10082.png",
-      "image_path": "objects/10082.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10082.png",
       "item_url": "/items/10082.html",
-      "thumb_path": "objects/10082.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10082.png",
       "title": "Timothy Sheesley"
     },
     {
+      "objectid": "10083",
       "filename": "10083.png",
-      "image_path": "objects/10083.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10083.png",
       "item_url": "/items/10083.html",
-      "thumb_path": "objects/10083.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10083.png",
       "title": "Wayne Simpkins"
     },
     {
+      "objectid": "10084",
       "filename": "10084.png",
-      "image_path": "objects/10084.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10084.png",
       "item_url": "/items/10084.html",
-      "thumb_path": "objects/10084.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10084.png",
       "title": "Jeffrey Sippel"
     },
     {
+      "objectid": "10085",
       "filename": "10085.png",
-      "image_path": "objects/10085.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10085.png",
       "item_url": "/items/10085.html",
-      "thumb_path": "objects/10085.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10085.png",
       "title": "Clifford Smith"
     },
     {
+      "objectid": "10086",
       "filename": "10086.png",
-      "image_path": "objects/10086.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10086.png",
       "item_url": "/items/10086.html",
-      "thumb_path": "objects/10086.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10086.png",
       "title": "Judith Solodkin"
     },
     {
+      "objectid": "10087",
       "filename": "10087.png",
-      "image_path": "objects/10087.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10087.png",
       "item_url": "/items/10087.html",
-      "thumb_path": "objects/10087.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10087.png",
       "title": "John Sommers"
     },
     {
+      "objectid": "10088",
       "filename": "10088.png",
-      "image_path": "objects/10088.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10088.png",
       "item_url": "/items/10088.html",
-      "thumb_path": "objects/10088.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10088.png",
       "title": "Molly Jo Souders"
     },
     {
+      "objectid": "10089",
       "filename": "10089.png",
-      "image_path": "objects/10089.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10089.png",
       "item_url": "/items/10089.html",
-      "thumb_path": "objects/10089.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10089.png",
       "title": "Anthony Stoeveken"
     },
     {
+      "objectid": "10090",
       "filename": "10090.png",
-      "image_path": "objects/10090.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10090.png",
       "item_url": "/items/10090.html",
-      "thumb_path": "objects/10090.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10090.png",
       "title": "Eugene Sturman"
     },
     {
+      "objectid": "10091",
+      "filename": "10091.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10091.png",
+      "item_url": "/items/10091.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10091.png",
+      "title": "Anya Syzkitka"
+    },
+    {
+      "objectid": "10092",
+      "filename": "10092.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10092.png",
+      "item_url": "/items/10092.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10092.png",
+      "title": "Hitoshi Takatsuki"
+    },
+    {
+      "objectid": "10093",
       "filename": "10093.png",
-      "image_path": "objects/10093.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10093.png",
       "item_url": "/items/10093.html",
-      "thumb_path": "objects/10093.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10093.png",
       "title": "Barbara Telleen"
     },
     {
+      "objectid": "10094",
+      "filename": "10094.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10094.png",
+      "item_url": "/items/10094.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10094.png",
+      "title": "Frances Thiel"
+    },
+    {
+      "objectid": "10095",
+      "filename": "10095.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10095.png",
+      "item_url": "/items/10095.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10095.png",
+      "title": "David Trowbridge"
+    },
+    {
+      "objectid": "10096",
+      "filename": "10096.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10096.png",
+      "item_url": "/items/10096.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10096.png",
+      "title": "Kenneth Tyler"
+    },
+    {
+      "objectid": "10097",
+      "filename": "10097.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10097.png",
+      "item_url": "/items/10097.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10097.png",
+      "title": "Sacha P. Welborn"
+    },
+    {
+      "objectid": "10098",
+      "filename": "10098.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10098.png",
+      "item_url": "/items/10098.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10098.png",
+      "title": "Harry Westlund"
+    },
+    {
+      "objectid": "10099",
+      "filename": "10099.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10099.png",
+      "item_url": "/items/10099.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10099.png",
+      "title": "S. Tracy White"
+    },
+    {
+      "objectid": "10100",
       "filename": "10100.png",
-      "image_path": "objects/10100.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10100.png",
       "item_url": "/items/10100.html",
-      "thumb_path": "objects/10100.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10100.png",
       "title": "Ross Zirkle"
     },
     {
+      "objectid": "10101",
       "filename": "10101.png",
-      "image_path": "objects/10101.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10101.png",
       "item_url": "/items/10101.html",
-      "thumb_path": "objects/10101.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10101.png",
       "title": "Kinji Akagawa"
     },
     {
+      "objectid": "10102",
+      "filename": "10102.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10102.png",
+      "item_url": "/items/10102.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10102.png",
+      "title": "Frank Akers"
+    },
+    {
+      "objectid": "10103",
+      "filename": "10103.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10103.png",
+      "item_url": "/items/10103.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10103.png",
+      "title": "Lloyd Baggs"
+    },
+    {
+      "objectid": "10104",
+      "filename": "10104.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10104.png",
+      "item_url": "/items/10104.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10104.png",
+      "title": "Jon Beckley"
+    },
+    {
+      "objectid": "10105",
+      "filename": "10105.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10105.png",
+      "item_url": "/items/10105.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10105.png",
+      "title": "Frank Berkenkotter"
+    },
+    {
+      "objectid": "10106",
+      "filename": "10106.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10106.png",
+      "item_url": "/items/10106.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10106.png",
+      "title": "Robert Bigelow"
+    },
+    {
+      "objectid": "10107",
       "filename": "10107.png",
-      "image_path": "objects/10107.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10107.png",
       "item_url": "/items/10107.html",
-      "thumb_path": "objects/10107.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10107.png",
       "title": "Robert Blanchard"
     },
     {
+      "objectid": "10108",
       "filename": "10108.png",
-      "image_path": "objects/10108.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10108.png",
       "item_url": "/items/10108.html",
-      "thumb_path": "objects/10108.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10108.png",
       "title": "Bernard Bleha"
     },
     {
+      "objectid": "10109",
       "filename": "10109.png",
-      "image_path": "objects/10109.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10109.png",
       "item_url": "/items/10109.html",
-      "thumb_path": "objects/10109.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10109.png",
       "title": "John Butke"
     },
     {
+      "objectid": "10110",
       "filename": "10110.png",
-      "image_path": "objects/10110.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10110.png",
       "item_url": "/items/10110.html",
-      "thumb_path": "objects/10110.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10110.png",
       "title": "Wesley Chamberlin"
     },
     {
+      "objectid": "10111",
       "filename": "10111.png",
-      "image_path": "objects/10111.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10111.png",
       "item_url": "/items/10111.html",
-      "thumb_path": "objects/10111.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10111.png",
       "title": "John E. Dowell Jr."
     },
     {
+      "objectid": "10001-00",
       "filename": "10001.png",
-      "image_path": "objects/10001.png",
-      "item_url": "/items/10001.html#10001",
-      "thumb_path": "objects/10001.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10001.png",
+      "item_url": "/items/10001.html#10001-00",
+      "parentid": "10001",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10001.png",
       "title": "Tamarind Institute"
     },
     {
+      "objectid": "10001-01",
       "filename": "10001-01.jpg",
-      "image_path": "objects/10001-01.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10001-01.jpg",
       "item_url": "/items/10001.html#10001-01",
-      "thumb_path": "objects/10001-01.jpg",
+      "parentid": "10001",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10001-01.jpg",
       "title": "Tamarind Institute"
     },
     {
+      "objectid": "10001-02",
       "filename": "10001-02.jpg",
-      "image_path": "objects/10001-02.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10001-02.jpg",
       "item_url": "/items/10001.html#10001-02",
-      "thumb_path": "objects/10001-02.jpg",
+      "parentid": "10001",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10001-02.jpg",
       "title": "Tamarind Institute"
     },
     {
+      "objectid": "10014",
       "filename": "10014.jpg",
-      "image_path": "objects/10014.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10014.jpg",
       "item_url": "/items/10014.html",
-      "thumb_path": "objects/10014.jpg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10014.jpg",
       "title": "Teaberry Press"
     },
     {
+      "objectid": "10004",
       "filename": "10004.jpg",
-      "image_path": "objects/10004.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10004.jpg",
       "item_url": "/items/10004.html",
-      "thumb_path": "objects/10004.jpg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10004.jpg",
       "title": "Styria Studio"
     },
     {
+      "objectid": "10006",
       "filename": "10006.jpeg",
-      "image_path": "objects/10006.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10006.jpeg",
       "item_url": "/items/10006.html",
-      "thumb_path": "objects/10006.jpeg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10006.jpeg",
       "title": "Gemini G.E.L."
     },
     {
+      "objectid": "10010",
       "filename": "10010.jpg",
-      "image_path": "objects/10010.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10010.jpg",
       "item_url": "/items/10010.html",
-      "thumb_path": "objects/10010.jpg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10010.jpg",
       "title": "Chiron Press"
     },
     {
+      "objectid": "10015",
       "filename": "10015.jpg",
-      "image_path": "objects/10015.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10015.jpg",
       "item_url": "/items/10015.html",
-      "thumb_path": "objects/10015.jpg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10015.jpg",
       "title": "London Arts Group"
     },
     {
+      "objectid": "10013",
       "filename": "10013.jpeg",
-      "image_path": "objects/10013.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10013.jpeg",
       "item_url": "/items/10013.html",
-      "thumb_path": "objects/10013.jpeg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10013.jpeg",
       "title": "Taller de Gráfica Mexicana"
     },
     {
+      "objectid": "10005",
       "filename": "10005.jpeg",
-      "image_path": "objects/10005.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10005.jpeg",
       "item_url": "/items/10005.html",
-      "thumb_path": "objects/10005.jpeg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10005.jpeg",
       "title": "Tandem Press"
     },
     {
+      "objectid": "10011",
       "filename": "10011.jpeg",
-      "image_path": "objects/10011.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10011.jpeg",
       "item_url": "/items/10011.html",
-      "thumb_path": "objects/10011.jpeg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10011.jpeg",
       "title": "Lower East Side Printshop"
     },
     {
+      "objectid": "10016",
       "filename": "10016.jpg",
-      "image_path": "objects/10016.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10016.jpg",
       "item_url": "/items/10016.html",
-      "thumb_path": "objects/10016.jpg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10016.jpg",
       "title": "Goya-Girl Press"
     },
     {
+      "objectid": "10012",
       "filename": "10012.jpeg",
-      "image_path": "objects/10012.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10012.jpeg",
       "item_url": "/items/10012.html",
-      "thumb_path": "objects/10012.jpeg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10012.jpeg",
       "title": "The Artist's Press"
     },
     {
+      "objectid": "10112",
       "filename": "10112.png",
-      "image_path": "objects/10112.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10112.png",
       "item_url": "/items/10112.html",
-      "thumb_path": "objects/10112.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10112.png",
       "title": "Kaye Dyal"
     },
     {
+      "objectid": "10113",
       "filename": "10113.png",
-      "image_path": "objects/10113.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10113.png",
       "item_url": "/items/10113.html",
-      "thumb_path": "objects/10113.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10113.png",
       "title": "Erwin Erickson"
     },
     {
+      "objectid": "10114",
       "filename": "10114.png",
-      "image_path": "objects/10114.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10114.png",
       "item_url": "/items/10114.html",
-      "thumb_path": "objects/10114.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10114.png",
       "title": "Robert \"Bob\" Evermon"
     },
     {
+      "objectid": "10115",
       "filename": "10115.png",
-      "image_path": "objects/10115.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10115.png",
       "item_url": "/items/10115.html",
-      "thumb_path": "objects/10115.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10115.png",
       "title": "Jurgen Fischer"
     },
     {
+      "objectid": "10116",
       "filename": "10116.png",
-      "image_path": "objects/10116.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10116.png",
       "item_url": "/items/10116.html",
-      "thumb_path": "objects/10116.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10116.png",
       "title": "Manuel Fuentes"
     },
     {
+      "objectid": "10117",
       "filename": "10117.png",
-      "image_path": "objects/10117.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10117.png",
       "item_url": "/items/10117.html",
-      "thumb_path": "objects/10117.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10117.png",
       "title": "Joe Funk"
     },
     {
+      "objectid": "10118",
       "filename": "10118.png",
-      "image_path": "objects/10118.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10118.png",
       "item_url": "/items/10118.html",
-      "thumb_path": "objects/10118.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10118.png",
       "title": "Walter Gabrielson"
     },
     {
+      "objectid": "10119",
       "filename": "10119.png",
-      "image_path": "objects/10119.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10119.png",
       "item_url": "/items/10119.html",
-      "thumb_path": "objects/10119.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10119.png",
       "title": "Robert Gardner"
     },
     {
+      "objectid": "10120",
       "filename": "10120.png",
-      "image_path": "objects/10120.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10120.png",
       "item_url": "/items/10120.html",
-      "thumb_path": "objects/10120.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10120.png",
       "title": "Fred Genis"
     },
     {
+      "objectid": "10007",
       "filename": "10007.jpg",
-      "image_path": "objects/10007.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10007.jpg",
       "item_url": "/items/10007.html",
-      "thumb_path": "objects/10007.jpg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10007.jpg",
       "title": "Landfall Press"
     },
     {
+      "objectid": "10017",
       "filename": "10017.JPEG",
-      "image_path": "objects/10017.JPEG",
+      "image_path": "https://pmcarchive.github.io/marks/images/10017.JPEG",
       "item_url": "/items/10017.html",
-      "thumb_path": "objects/10017.JPEG",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10017.JPEG",
       "title": "Bank Street Atelier"
     },
     {
+      "objectid": "10018",
       "filename": "10018.jpeg",
-      "image_path": "objects/10018.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10018.jpeg",
       "item_url": "/items/10018.html",
-      "thumb_path": "objects/10018.jpeg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10018.jpeg",
       "title": "SOLO Impression"
     },
     {
+      "objectid": "10121",
       "filename": "10121.png",
-      "image_path": "objects/10121.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10121.png",
       "item_url": "/items/10121.html",
-      "thumb_path": "objects/10121.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10121.png",
       "title": "Ronald Glassman"
     },
     {
+      "objectid": "10122",
       "filename": "10122.png",
-      "image_path": "objects/10122.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10122.png",
       "item_url": "/items/10122.html",
-      "thumb_path": "objects/10122.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10122.png",
       "title": "Bohuslav Horak"
     },
     {
+      "objectid": "10009",
       "filename": "10009.png",
-      "image_path": "objects/10009.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10009.png",
       "item_url": "/items/10009.html",
-      "thumb_path": "objects/10009.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10009.png",
       "title": "Brand X Editions"
     },
     {
+      "objectid": "10123",
       "filename": "10123.png",
-      "image_path": "objects/10123.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10123.png",
       "item_url": "/items/10123.html",
-      "thumb_path": "objects/10123.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10123.png",
       "title": "Edward Hughes"
     },
     {
+      "objectid": "10124",
       "filename": "10124.png",
-      "image_path": "objects/10124.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10124.png",
       "item_url": "/items/10124.html",
-      "thumb_path": "objects/10124.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10124.png",
       "title": "Harold Emerson Keeler"
     },
     {
+      "objectid": "10125",
       "filename": "10125.png",
-      "image_path": "objects/10125.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10125.png",
       "item_url": "/items/10125.html",
-      "thumb_path": "objects/10125.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10125.png",
       "title": "Donald Kelley"
     },
     {
+      "objectid": "10126",
       "filename": "10126.png",
-      "image_path": "objects/10126.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10126.png",
       "item_url": "/items/10126.html",
-      "thumb_path": "objects/10126.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10126.png",
       "title": "Douglas Kendrick"
     },
     {
+      "objectid": "10127",
       "filename": "10127.png",
-      "image_path": "objects/10127.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10127.png",
       "item_url": "/items/10127.html",
-      "thumb_path": "objects/10127.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10127.png",
       "title": "Don Kinner"
     },
     {
+      "objectid": "10128",
       "filename": "10128.png",
-      "image_path": "objects/10128.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10128.png",
       "item_url": "/items/10128.html",
-      "thumb_path": "objects/10128.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10128.png",
       "title": "Michael Knigin"
     },
     {
+      "objectid": "10129",
       "filename": "10129.png",
-      "image_path": "objects/10129.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10129.png",
       "item_url": "/items/10129.html",
-      "thumb_path": "objects/10129.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10129.png",
       "title": "Anthony Ko"
     },
     {
+      "objectid": "10130",
       "filename": "10130.png",
-      "image_path": "objects/10130.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10130.png",
       "item_url": "/items/10130.html",
-      "thumb_path": "objects/10130.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10130.png",
       "title": "Aris Koutroulis"
     },
     {
+      "objectid": "10131",
       "filename": "10131.png",
-      "image_path": "objects/10131.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10131.png",
       "item_url": "/items/10131.html",
-      "thumb_path": "objects/10131.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10131.png",
       "title": "Ron Kraver"
     },
     {
+      "objectid": "10132",
       "filename": "10132.png",
-      "image_path": "objects/10132.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10132.png",
       "item_url": "/items/10132.html",
-      "thumb_path": "objects/10132.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10132.png",
       "title": "Ian Lawson"
     },
     {
+      "objectid": "10133",
       "filename": "10133.png",
-      "image_path": "objects/10133.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10133.png",
       "item_url": "/items/10133.html",
-      "thumb_path": "objects/10133.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10133.png",
       "title": "Chen Lok Lee"
     },
     {
+      "objectid": "10134",
       "filename": "10134.png",
-      "image_path": "objects/10134.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10134.png",
       "item_url": "/items/10134.html",
-      "thumb_path": "objects/10134.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10134.png",
       "title": "Jason Leese"
     },
     {
+      "objectid": "10135",
       "filename": "10135.png",
-      "image_path": "objects/10135.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10135.png",
       "item_url": "/items/10135.html",
-      "thumb_path": "objects/10135.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10135.png",
       "title": "Jack Lemon"
     },
     {
+      "objectid": "10136",
       "filename": "10136.png",
-      "image_path": "objects/10136.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10136.png",
       "item_url": "/items/10136.html",
-      "thumb_path": "objects/10136.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10136.png",
       "title": "Bruce Lowney"
     },
     {
+      "objectid": "10137",
       "filename": "10137.png",
-      "image_path": "objects/10137.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10137.png",
       "item_url": "/items/10137.html",
-      "thumb_path": "objects/10137.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10137.png",
       "title": "William Masi"
     },
     {
+      "objectid": "10138",
       "filename": "10138.png",
-      "image_path": "objects/10138.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10138.png",
       "item_url": "/items/10138.html",
-      "thumb_path": "objects/10138.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10138.png",
       "title": "George Miyasaki"
     },
     {
+      "objectid": "10139-00",
       "filename": "10139-00.png",
-      "image_path": "objects/10139-00.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10139.png",
       "item_url": "/items/10139.html#10139-00",
-      "thumb_path": "objects/10139-00.png",
+      "parentid": "10139",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10139.png",
       "title": "Lynne Allen (in use after June 1982)"
     },
     {
+      "objectid": "10139-01",
       "filename": "10139-01.png",
-      "image_path": "objects/10139-01.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10139-01.png",
       "item_url": "/items/10139.html#10139-01",
-      "thumb_path": "objects/10139-01.png",
+      "parentid": "10139",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10139-01.png",
       "title": "Lynne Allen (in use 1980-1982)"
     },
     {
+      "objectid": "10140",
       "filename": "10140.png",
-      "image_path": "objects/10140.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10140.png",
       "item_url": "/items/10140.html",
-      "thumb_path": "objects/10140.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10140.png",
       "title": "Sarah Amos"
     },
     {
+      "objectid": "10141",
       "filename": "10141.png",
-      "image_path": "objects/10141.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10141.png",
       "item_url": "/items/10141.html",
-      "thumb_path": "objects/10141.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10141.png",
       "title": "Garo Antreasian"
     },
     {
+      "objectid": "10142",
       "filename": "10142.png",
-      "image_path": "objects/10142.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10142.png",
       "item_url": "/items/10142.html",
-      "thumb_path": "objects/10142.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10142.png",
       "title": "John Muench"
     },
     {
+      "objectid": "10143",
       "filename": "10143.png",
-      "image_path": "objects/10143.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10143.png",
       "item_url": "/items/10143.html",
-      "thumb_path": "objects/10143.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10143.png",
       "title": "Kenjilo Nanao"
     },
     {
+      "objectid": "10144",
       "filename": "10144.png",
-      "image_path": "objects/10144.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10144.png",
       "item_url": "/items/10144.html",
-      "thumb_path": "objects/10144.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10144.png",
       "title": "Richard Newlin"
     },
     {
+      "objectid": "10145",
       "filename": "10145.png",
-      "image_path": "objects/10145.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10145.png",
       "item_url": "/items/10145.html",
-      "thumb_path": "objects/10145.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10145.png",
       "title": "Thom O’Connor"
     },
     {
+      "objectid": "10146",
       "filename": "10146.png",
-      "image_path": "objects/10146.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10146.png",
       "item_url": "/items/10146.html",
-      "thumb_path": "objects/10146.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10146.png",
       "title": "James Reed"
     },
     {
+      "objectid": "10147",
       "filename": "10147.png",
-      "image_path": "objects/10147.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10147.png",
       "item_url": "/items/10147.html",
-      "thumb_path": "objects/10147.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10147.png",
       "title": "Donald Roberts"
     },
     {
+      "objectid": "10148",
       "filename": "10148.png",
-      "image_path": "objects/10148.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10148.png",
       "item_url": "/items/10148.html",
-      "thumb_path": "objects/10148.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10148.png",
       "title": "John Rock"
     },
     {
+      "objectid": "10149",
       "filename": "10149.png",
-      "image_path": "objects/10149.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10149.png",
       "item_url": "/items/10149.html",
-      "thumb_path": "objects/10149.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10149.png",
       "title": "Robert Rogers"
     },
     {
+      "objectid": "10150",
       "filename": "10150.png",
-      "image_path": "objects/10150.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10150.png",
       "item_url": "/items/10150.html",
-      "thumb_path": "objects/10150.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10150.png",
       "title": "Lothar Osterburg"
     },
     {
+      "objectid": "10151",
       "filename": "10151.png",
-      "image_path": "objects/10151.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10151.png",
       "item_url": "/items/10151.html",
-      "thumb_path": "objects/10151.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10151.png",
       "title": "Robert Arber"
     },
     {
+      "objectid": "10152",
       "filename": "10152.png",
-      "image_path": "objects/10152.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10152.png",
       "item_url": "/items/10152.html",
-      "thumb_path": "objects/10152.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10152.png",
       "title": "Christopher Armijo"
     },
     {
+      "objectid": "10153",
       "filename": "10153.png",
-      "image_path": "objects/10153.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10153.png",
       "item_url": "/items/10153.html",
-      "thumb_path": "objects/10153.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10153.png",
       "title": "Mark Attwood"
     },
     {
+      "objectid": "10154",
       "filename": "10154.png",
-      "image_path": "objects/10154.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10154.png",
       "item_url": "/items/10154.html",
-      "thumb_path": "objects/10154.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10154.png",
       "title": "Joy Purmal Baker"
     },
     {
+      "objectid": "10155-00",
       "filename": "10155-00.png",
-      "image_path": "objects/10155-00.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10155-00.png",
       "item_url": "/items/10155.html#10155-00",
-      "thumb_path": "objects/10155-00.png",
+      "parentid": "10155",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10155-00.png",
       "title": "Lynn Baker"
     },
     {
+      "objectid": "10155-01",
       "filename": "10155-01.jpg",
-      "image_path": "objects/10155-01.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10155-01.jpg",
       "item_url": "/items/10155.html#10155-01",
-      "thumb_path": "objects/10155-01.jpg",
+      "parentid": "10155",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10155-01.jpg",
       "title": "Lynn Baker"
     },
     {
+      "objectid": "10156",
       "filename": "10156.png",
-      "image_path": "objects/10156.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10156.png",
       "item_url": "/items/10156.html",
-      "thumb_path": "objects/10156.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10156.png",
       "title": "Karen Beckwith"
     },
     {
+      "objectid": "10157",
       "filename": "10157.png",
-      "image_path": "objects/10157.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10157.png",
       "item_url": "/items/10157.html",
-      "thumb_path": "objects/10157.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10157.png",
       "title": "Melissa Katzman Braggins"
     },
     {
+      "objectid": "10158",
       "filename": "10158.png",
-      "image_path": "objects/10158.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10158.png",
       "item_url": "/items/10158.html",
-      "thumb_path": "objects/10158.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10158.png",
       "title": "Glenn Brill"
     },
     {
+      "objectid": "10159",
       "filename": "10159.png",
-      "image_path": "objects/10159.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10159.png",
       "item_url": "/items/10159.html",
-      "thumb_path": "objects/10159.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10159.png",
       "title": "Stephen (Steve) Britko"
     },
     {
+      "objectid": "10160",
       "filename": "10160.png",
-      "image_path": "objects/10160.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10160.png",
       "item_url": "/items/10160.html",
-      "thumb_path": "objects/10160.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10160.png",
       "title": "Marcia Brown"
     },
     {
+      "objectid": "10161",
       "filename": "10161.png",
-      "image_path": "objects/10161.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10161.png",
       "item_url": "/items/10161.html",
-      "thumb_path": "objects/10161.png",
-      "title": "Alexa Burns"
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10161.png",
+      "title": "Alexa Wheeler"
     },
     {
+      "objectid": "10162",
       "filename": "10162.png",
-      "image_path": "objects/10162.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10162.png",
       "item_url": "/items/10162.html",
-      "thumb_path": "objects/10162.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10162.png",
       "title": "Catherine Chauvin"
     },
     {
+      "objectid": "10163",
       "filename": "10163.png",
-      "image_path": "objects/10163.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10163.png",
       "item_url": "/items/10163.html",
-      "thumb_path": "objects/10163.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10163.png",
       "title": "Paul Clinton"
     },
     {
+      "objectid": "10164-00",
       "filename": "10164-00.png",
-      "image_path": "objects/10164-00.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10164-00.png",
       "item_url": "/items/10164.html#10164-00",
-      "thumb_path": "objects/10164-00.png"
+      "parentid": "10164",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10164-00.png",
+      "title": "Christopher Cordes"
     },
     {
+      "objectid": "10164-01",
       "filename": "10164-01.jpg",
-      "image_path": "objects/10164-01.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10164-01.jpg",
       "item_url": "/items/10164.html#10164-01",
-      "thumb_path": "objects/10164-01.jpg"
+      "parentid": "10164",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10164-01.jpg",
+      "title": "Christopher Cordes"
     },
     {
+      "objectid": "10165",
       "filename": "10165.png",
-      "image_path": "objects/10165.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10165.png",
       "item_url": "/items/10165.html",
-      "thumb_path": "objects/10165.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10165.png",
       "title": "Craig Cornwall"
     },
     {
+      "objectid": "10166",
       "filename": "10166.png",
-      "image_path": "objects/10166.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10166.png",
       "item_url": "/items/10166.html",
-      "thumb_path": "objects/10166.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10166.png",
       "title": "Russell James Craig"
     },
     {
+      "objectid": "10167",
       "filename": "10167.png",
-      "image_path": "objects/10167.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10167.png",
       "item_url": "/items/10167.html",
-      "thumb_path": "objects/10167.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10167.png",
       "title": "Paul Croft"
     },
     {
+      "objectid": "10168",
       "filename": "10168.png",
-      "image_path": "objects/10168.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10168.png",
       "item_url": "/items/10168.html",
-      "thumb_path": "objects/10168.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10168.png",
       "title": "Ernest de Soto"
     },
     {
+      "objectid": "10169",
       "filename": "10169.png",
-      "image_path": "objects/10169.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10169.png",
       "item_url": "/items/10169.html",
-      "thumb_path": "objects/10169.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10169.png",
       "title": "Marlys Dietrick"
     },
     {
+      "objectid": "10170",
       "filename": "10170.png",
-      "image_path": "objects/10170.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10170.png",
       "item_url": "/items/10170.html",
-      "thumb_path": "objects/10170.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10170.png",
       "title": "David Folkman"
     },
     {
+      "objectid": "10008",
       "filename": "10008.jpg",
-      "image_path": "objects/10008.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10008.jpg",
       "item_url": "/items/10008.html",
-      "thumb_path": "objects/10008.jpg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10008.jpg",
       "title": "Collector's Press"
     },
     {
+      "objectid": "10171",
       "filename": "10171.jpg",
-      "image_path": "objects/10171.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10171.jpg",
       "item_url": "/items/10171.html",
-      "thumb_path": "objects/10171.jpg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10171.jpg",
       "title": "Verlag der Dichtung"
     },
     {
+      "objectid": "10172",
       "filename": "10172.png",
-      "image_path": "objects/10172.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10172.png",
       "item_url": "/items/10172.html",
-      "thumb_path": "objects/10172.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10172.png",
       "title": "Eileen Foti"
     },
     {
+      "objectid": "10173",
       "filename": "10173.png",
-      "image_path": "objects/10173.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10173.png",
       "item_url": "/items/10173.html",
-      "thumb_path": "objects/10173.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10173.png",
       "title": "Todd Frye"
     },
     {
+      "objectid": "10174",
       "filename": "10174.png",
-      "image_path": "objects/10174.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10174.png",
       "item_url": "/items/10174.html",
-      "thumb_path": "objects/10174.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10174.png",
       "title": "Randy Gibbs"
     },
     {
+      "objectid": "10175",
       "filename": "10175.png",
-      "image_path": "objects/10175.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10175.png",
       "item_url": "/items/10175.html",
-      "thumb_path": "objects/10175.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10175.png",
       "title": "Amy Goodman"
     },
     {
+      "objectid": "10176",
       "filename": "10176.png",
-      "image_path": "objects/10176.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10176.png",
       "item_url": "/items/10176.html",
-      "thumb_path": "objects/10176.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10176.png",
       "title": "Erica Guttenschwager"
     },
     {
+      "objectid": "10177",
       "filename": "10177.png",
-      "image_path": "objects/10177.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10177.png",
       "item_url": "/items/10177.html",
-      "thumb_path": "objects/10177.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10177.png",
       "title": "Brian Haberman"
     },
     {
+      "objectid": "10178",
       "filename": "10178.png",
-      "image_path": "objects/10178.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10178.png",
       "item_url": "/items/10178.html",
-      "thumb_path": "objects/10178.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10178.png",
       "title": "William Haberman"
     },
     {
+      "objectid": "10179",
       "filename": "10179.png",
-      "image_path": "objects/10179.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10179.png",
       "item_url": "/items/10179.html",
-      "thumb_path": "objects/10179.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10179.png",
       "title": "Russell Hamilton"
     },
     {
+      "objectid": "10180",
       "filename": "10180.png",
-      "image_path": "objects/10180.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10180.png",
       "item_url": "/items/10180.html",
-      "thumb_path": "objects/10180.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10180.png",
       "title": "Rodney Hamon"
     },
     {
+      "objectid": "10181",
       "filename": "10181.png",
-      "image_path": "objects/10181.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10181.png",
       "item_url": "/items/10181.html",
-      "thumb_path": "objects/10181.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10181.png",
       "title": "Heather Hoover"
     },
     {
+      "objectid": "10182",
       "filename": "10182.png",
-      "image_path": "objects/10182.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10182.png",
       "item_url": "/items/10182.html",
-      "thumb_path": "objects/10182.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10182.png",
       "title": "John Hutcheson"
     },
     {
+      "objectid": "10183",
       "filename": "10183.png",
-      "image_path": "objects/10183.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10183.png",
       "item_url": "/items/10183.html",
-      "thumb_path": "objects/10183.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10183.png",
       "title": "American Atelier"
     },
     {
+      "objectid": "10184",
       "filename": "10184.png",
-      "image_path": "objects/10184.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10184.png",
       "item_url": "/items/10184.html",
-      "thumb_path": "objects/10184.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10184.png",
       "title": "Edition Domberger Columbus"
     },
     {
+      "objectid": "10185",
       "filename": "10185.png",
-      "image_path": "objects/10185.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10185.png",
       "item_url": "/items/10185.html",
-      "thumb_path": "objects/10185.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10185.png",
       "title": "Richard Feigen Graphics"
     },
     {
+      "objectid": "10186",
       "filename": "10186.png",
-      "image_path": "objects/10186.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10186.png",
       "item_url": "/items/10186.html",
-      "thumb_path": "objects/10186.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10186.png",
       "title": "Ives-Sillman"
     },
     {
+      "objectid": "10187",
       "filename": "10187.png",
-      "image_path": "objects/10187.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10187.png",
       "item_url": "/items/10187.html",
-      "thumb_path": "objects/10187.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10187.png",
       "title": "Gabriele Mazzotta Editore"
     },
     {
+      "objectid": "10188",
       "filename": "10188.png",
-      "image_path": "objects/10188.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10188.png",
       "item_url": "/items/10188.html",
-      "thumb_path": "objects/10188.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10188.png",
       "title": "The Mezzanine Gallery, Metropolitan Museum of Art"
     },
     {
+      "objectid": "10189",
       "filename": "10189.png",
-      "image_path": "objects/10189.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10189.png",
       "item_url": "/items/10189.html",
-      "thumb_path": "objects/10189.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10189.png",
       "title": "Irwin Hollander"
     },
     {
+      "objectid": "10190",
       "filename": "10190.png",
-      "image_path": "objects/10190.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10190.png",
       "item_url": "/items/10190.html",
-      "thumb_path": "objects/10190.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10190.png",
       "title": "ProCreations"
     },
     {
+      "objectid": "10191",
       "filename": "10191.png",
-      "image_path": "objects/10191.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10191.png",
       "item_url": "/items/10191.html",
-      "thumb_path": "objects/10191.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10191.png",
       "title": "Saff Tech Arts"
     },
     {
+      "objectid": "10192",
       "filename": "10192.png",
-      "image_path": "objects/10192.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10192.png",
       "item_url": "/items/10192.html",
-      "thumb_path": "objects/10192.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10192.png",
       "title": "Saff and Company"
     },
     {
+      "objectid": "10193",
       "filename": "10193.jpeg",
-      "image_path": "objects/10193.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10193.jpeg",
       "item_url": "/items/10193.html",
-      "thumb_path": "objects/10193.jpeg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10193.jpeg",
       "title": "James Stroud + Center Street Studio"
     },
     {
+      "objectid": "10194",
       "filename": "10194.png",
-      "image_path": "objects/10194.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10194.png",
       "item_url": "/items/10194.html",
-      "thumb_path": "objects/10194.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10194.png",
       "title": "Tanglewood Press"
     },
     {
+      "objectid": "10195",
       "filename": "10195.png",
-      "image_path": "objects/10195.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10195.png",
       "item_url": "/items/10195.html",
-      "thumb_path": "objects/10195.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10195.png",
       "title": "Tyler Graphics"
     },
     {
+      "objectid": "10196",
       "filename": "10196.png",
-      "image_path": "objects/10196.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10196.png",
       "item_url": "/items/10196.html",
-      "thumb_path": "objects/10196.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10196.png",
       "title": "Washington University's Collaborative Printmaking Workshop (renamed Island Press)"
     },
     {
+      "objectid": "10197",
       "filename": "10197.png",
-      "image_path": "objects/10197.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10197.png",
       "item_url": "/items/10197.html",
-      "thumb_path": "objects/10197.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10197.png",
       "title": "Beth Van Hoesen"
     },
     {
+      "objectid": "10198",
       "filename": "10198.png",
-      "image_path": "objects/10198.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10198.png",
       "item_url": "/items/10198.html",
-      "thumb_path": "objects/10198.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10198.png",
       "title": "Patricia Branstead"
     },
     {
+      "objectid": "10199",
       "filename": "10199.png",
-      "image_path": "objects/10199.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10199.png",
       "item_url": "/items/10199.html",
-      "thumb_path": "objects/10199.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10199.png",
       "title": "Kathan Brown"
     },
     {
+      "objectid": "10200",
       "filename": "10200.png",
-      "image_path": "objects/10200.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10200.png",
       "item_url": "/items/10200.html",
-      "thumb_path": "objects/10200.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10200.png",
       "title": "El Dorado Press"
     },
     {
+      "objectid": "10019-00",
       "filename": "10019.png",
-      "image_path": "objects/10019.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10019.png",
       "item_url": "/items/10019.html#10019-00",
-      "thumb_path": "objects/10019.png",
+      "parentid": "10019",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10019.png",
       "title": "Universal Limited Art Editions"
     },
     {
+      "objectid": "10019-01",
       "filename": "10019-01.jpg",
-      "image_path": "objects/10019-01.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10019-01.jpg",
       "item_url": "/items/10019.html#10019-01",
-      "thumb_path": "objects/10019-01.jpg",
+      "parentid": "10019",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10019-01.jpg",
       "title": "Universal Limited Art Editions"
     },
     {
+      "objectid": "10201",
       "filename": "10201.jpg",
-      "image_path": "objects/10201.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10201.jpg",
       "item_url": "/items/10201.html",
-      "thumb_path": "objects/10201.jpg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10201.jpg",
       "title": "Lake Effect Editions"
     },
     {
+      "objectid": "10202",
       "filename": "10202.png",
-      "image_path": "objects/10202.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10202.png",
       "item_url": "/items/10202.html",
-      "thumb_path": "objects/10202.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10202.png",
       "title": "Chip Elwell"
     },
     {
+      "objectid": "10203",
       "filename": "10203.jpg",
-      "image_path": "objects/10203.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10203.jpg",
       "item_url": "/items/10203.html",
-      "thumb_path": "objects/10203.jpg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10203.jpg",
       "title": "Lawrence Lithography Workshop"
     },
     {
+      "objectid": "10204",
       "filename": "10204.jpeg",
-      "image_path": "objects/10204.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10204.jpeg",
       "item_url": "/items/10204.html",
-      "thumb_path": "objects/10204.jpeg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10204.jpeg",
       "title": "Kathryn Clark"
     },
     {
+      "objectid": "10205",
       "filename": "10205.png",
-      "image_path": "objects/10205.png",
+      "image_path": "https://pmcarchive.github.io/marks/images/10205.png",
       "item_url": "/items/10205.html",
-      "thumb_path": "objects/10205.png",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10205.png",
       "title": "Solstice Press"
     },
     {
+      "objectid": "10206",
       "filename": "10206.jpeg",
-      "image_path": "objects/10206.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10206.jpeg",
       "item_url": "/items/10206.html",
-      "thumb_path": "objects/10206.jpeg",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10206.jpeg",
       "title": "Littleton Studios"
+    },
+    {
+      "objectid": "10207",
+      "filename": "10207.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10207.jpg",
+      "item_url": "/items/10207.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10207.jpg",
+      "title": "Unknown"
+    },
+    {
+      "objectid": "10208",
+      "filename": "10208.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10208.jpg",
+      "item_url": "/items/10208.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10208.jpg",
+      "title": "Damage Press"
+    },
+    {
+      "objectid": "10209",
+      "filename": "10209.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10209.jpg",
+      "item_url": "/items/10209.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10209.jpg",
+      "title": "Unknown"
+    },
+    {
+      "objectid": "10210",
+      "filename": "10210.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10210.jpg",
+      "item_url": "/items/10210.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10210.jpg",
+      "title": "Unknown"
+    },
+    {
+      "objectid": "10211",
+      "filename": "10211.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10211.jpg",
+      "item_url": "/items/10211.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10211.jpg",
+      "title": "Unknown"
+    },
+    {
+      "objectid": "10212",
+      "filename": "10212.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10212.jpeg",
+      "item_url": "/items/10212.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10212.jpeg",
+      "title": "Unknown"
+    },
+    {
+      "objectid": "10213",
+      "filename": "10213.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10213.jpeg",
+      "item_url": "/items/10213.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10213.jpeg",
+      "title": "Unknown"
+    },
+    {
+      "objectid": "10214",
+      "filename": "10214.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10214.jpeg",
+      "item_url": "/items/10214.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10214.jpeg",
+      "title": "Unknown"
+    },
+    {
+      "objectid": "10215",
+      "filename": "10215.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10215.jpeg",
+      "item_url": "/items/10215.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10215.jpeg",
+      "title": "Unknown"
+    },
+    {
+      "objectid": "10216",
+      "filename": "10216.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10216.jpeg",
+      "item_url": "/items/10216.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10216.jpeg",
+      "title": "Unknown"
+    },
+    {
+      "objectid": "10217",
+      "filename": "10217.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10217.jpeg",
+      "item_url": "/items/10217.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10217.jpeg",
+      "title": "Unknown"
+    },
+    {
+      "objectid": "10218",
+      "filename": "10218.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10218.jpg",
+      "item_url": "/items/10218.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10218.jpg",
+      "title": "Vermillion Editions Limited"
+    },
+    {
+      "objectid": "10219",
+      "filename": "10219.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10219.jpg",
+      "item_url": "/items/10219.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10219.jpg",
+      "title": "Patrick Dennis Masterson / Mad Cap Press"
+    },
+    {
+      "objectid": "10220",
+      "filename": "10220.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10220.jpg",
+      "item_url": "/items/10220.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10220.jpg",
+      "title": "C&C Editions"
+    },
+    {
+      "objectid": "10221",
+      "filename": "10221.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10221.jpg",
+      "item_url": "/items/10221.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10221.jpg",
+      "title": "Crow's Shadow Institute of the Arts"
+    },
+    {
+      "objectid": "10222",
+      "filename": "10222.jpeg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10222.jpeg",
+      "item_url": "/items/10222.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10222.jpeg",
+      "title": "David R Jones / Anchor Graphics"
+    },
+    {
+      "objectid": "10223",
+      "filename": "10223.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10223.jpg",
+      "item_url": "/items/10223.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10223.jpg",
+      "title": "Yasutoshi Ishibashi"
+    },
+    {
+      "objectid": "10224",
+      "filename": "10224.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10224.jpg",
+      "item_url": "/items/10224.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10224.jpg",
+      "title": "Cirrus Editions, Ltd."
+    },
+    {
+      "objectid": "10225",
+      "filename": "10225.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10225.jpg",
+      "item_url": "/items/10225.html",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10225.jpg",
+      "title": "Lynton R. Kistler"
+    },
+    {
+      "objectid": "10226-00",
+      "filename": "10226-00.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10226-00.jpg",
+      "item_url": "/items/10226.html#10226-00",
+      "parentid": "10226",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10226-00.jpg",
+      "title": "Frank Janzen (in use 1994–1995)"
+    },
+    {
+      "objectid": "10226-01",
+      "filename": "10226-01.jpg",
+      "image_path": "https://pmcarchive.github.io/marks/images/10226-01.jpg",
+      "item_url": "/items/10226.html#10226-01",
+      "parentid": "10226",
+      "thumb_path": "https://pmcarchive.github.io/marks/images/10226-01.jpg",
+      "title": "Frank Janzen (in use early 1996 and after)"
     }
   ]
 }
