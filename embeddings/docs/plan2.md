@@ -99,7 +99,7 @@ Reviewing the current prototype (`embeddings/scripts/build_embeddings.mjs`, `ass
 
 ## Phase 3: Empirical Evaluation Harness & Model/Preprocessing Benchmark (Decision Gate)
 
-- status: completed (2026-12-08) — full results recorded in `embeddings/evaluation.md`
+- status: completed (2026-12-08) — full results recorded in `embeddings/docs/evaluation.md`
 
 **Goal**: Quantitatively measure real-world reverse image search accuracy on `objects/test/` *before* finalizing models, preprocessing profiles, and UI defaults.
 
@@ -133,7 +133,7 @@ Reviewing the current prototype (`embeddings/scripts/build_embeddings.mjs`, `ass
     - Update `embeddings/scripts/text_search_smoke.mjs` with Print Marks queries drawn from `visual_description` / `subject` fields (e.g., `"sunburst"`, `"shell"`, `"triangle"`, `"octopus"`, `"pinecone"`, `"wolf"`, `"anchor"`).
     - Test text retrieval quality under the winning visual preprocessing profile (remembering that `binary`/`edge` profiles shift image embeddings away from CLIP's natural text space).
 - **Decision Gate (confirmed 2026-12-08 — `siglip` + `lineart` + `text_search: true`)**:
-  - See `embeddings/evaluation.md` for full tables, per-query ranks, and failure analysis.
+  - See `embeddings/docs/evaluation.md` for full tables, per-query ranks, and failure analysis.
   - **1. Confirmed production default (`embeddings/config-embeddings.yml`)**: `model: siglip` (`Xenova/siglip-base-patch16-224`, ~100 MB vision / ~111 MB optional text) + `preprocessing: lineart` + `text_search: true`.
     - Reverse image search: **39% Top-1 / 50% Top-5 / 61% Top-12 / 0.457 MRR** cropped (up from current `clip/standard` `0.317` MRR, **+44%**), and the only viable model matching clean graphic → blind emboss (`TestG.png → 10218` at #3).
     - Text-to-image search: **70% Top-1 / 100% Top-5 / 100% Top-12 / 0.833 MRR** across 10 Print Marks description queries (even finding `"baseball cap"` #1 on faint white-on-white blind emboss `10219` and `"anchor"` #3 on `10222`), with zero degradation under `lineart`.
@@ -204,15 +204,13 @@ Reviewing the current prototype (`embeddings/scripts/build_embeddings.mjs`, `ass
 
 ## Phase 6: Documentation & End-to-End Verification
 
+- status: completed (2026-12-08) — automated build, Jekyll, item-page, child-anchor, and doc-link checks passed; interactive browser QA ready via `bundle exec jekyll serve`
+
 **Goal**: Leave clear guidance for both collection managers and end users, and verify the complete static build end-to-end.
 
 - **Collection manager & technical documentation**:
-  - Record the Phase 3 benchmark results (model × preprocessing × cropped/uncropped tables, download sizes, latency, and observed failure modes) in a dedicated evaluation note (e.g., `embeddings/evaluation.md`) linked from `embeddings/README.md`.
-  - Update `embeddings/README.md` and `embeddings/get-started.md` to document:
-    - Model and preprocessing trade-offs, limitations, and opportunities — and how managers should choose settings based on collection material (high-contrast chops/line-art vs. mixed vector+photo compound items vs. continuous-tone photographs).
-    - Remote `object_location` fetching & cache management (`rake fetch_objects`, `rake build_embeddings`, `.cache/`).
-    - Compound object (`multiple` / `compound_object`) metadata requirements and parent/child ranking behavior.
-    - How to extend `objects/test/test_chops.csv` and re-run `eval_retrieval.mjs` as new marks are added to the archive.
+  - Recorded Phase 3 benchmark results in `embeddings/docs/evaluation.md` and model/preprocessing trade-offs, tuning recipes, curatorial tips, and architecture notes in `embeddings/docs/models-and-tuning.md`.
+  - Kept `embeddings/README.md` practically focused for collection managers and updated `embeddings/get-started.md` with new Rake tasks, configuration keys, compound-object behavior, and evaluation commands.
 - **End-to-end verification checklist**:
   - Run `rake build_embeddings` on the full `_data/cb-pmcarchive.csv` and confirm zero unexpected skips in `assets/embeddings/data/preprocess.log`.
   - Run `bundle exec jekyll build` and `bundle exec jekyll serve` to verify site compilation and baseurl-safe paths.
