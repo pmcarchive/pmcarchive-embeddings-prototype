@@ -29,12 +29,14 @@ const DATA_DIR = join(REPO_ROOT, "assets", "embeddings", "data");
 const TOP_N = 5;
 
 const DEFAULT_QUERIES = [
-  "mine tunnel interior",
-  "wooden support timbers",
-  "men standing in a group",
-  "ore cart on rails",
-  "ladder",
-  "rock wall",
+  "sunburst",
+  "shell",
+  "triangle",
+  "octopus",
+  "pinecone",
+  "wolf howling at moon",
+  "anchor",
+  "fish skeleton",
 ];
 
 function fail(message) {
