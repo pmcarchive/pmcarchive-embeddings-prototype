@@ -168,6 +168,8 @@ Reviewing the current prototype (`embeddings/scripts/build_embeddings.mjs`, `ass
 
 ## Phase 5: Dedicated Search Page UI, Interactive Crop/Rotate & User Tips
 
+- status: completed (2026-12-08)
+
 **Goal**: Finish `pages/embeddings.html` and `assets/embeddings/app.js` as a polished, approachable standalone reverse image search page tailored to Print Marks researchers, curators, and collectors.
 
 - **Page framing & site navigation**:

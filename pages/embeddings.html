@@ -1,34 +1,76 @@
 ---
-title: Explore Search
+title: Visual Search
 layout: page
 permalink: /embeddings.html
 ---
 
-<div id="reverse-lookup-app" data-data-base="{{ '/assets/embeddings/data/' | relative_url }}" data-site-root="{{ '/' | relative_url }}" >
+<style>
+  .rl-dropzone {
+    border: 2px dashed var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background-color: var(--bs-tertiary-bg);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+    cursor: pointer;
+  }
+  .rl-dropzone.rl-dropzone-active,
+  .rl-dropzone:hover {
+    border-color: var(--bs-primary);
+    background-color: var(--bs-primary-bg-subtle);
+  }
+  .rl-canvas-stage {
+    display: inline-block;
+    max-width: 100%;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-tertiary-bg);
+    line-height: 0;
+    overflow: hidden;
+  }
+  .rl-canvas-stage canvas {
+    display: block;
+    max-width: 100%;
+    height: auto !important;
+  }
+  .rl-crop-thumb {
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background: #fff;
+    display: block;
+  }
+  .rl-result-card-img {
+    height: 150px;
+    padding: 0.35rem;
+  }
+</style>
 
-    <h2>Image Embedding Search</h2>
+<div id="reverse-lookup-app" data-data-base="{{ '/assets/embeddings/data/' | relative_url }}" data-site-root="{{ '/' | relative_url }}">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+        <h2 class="mb-0">Visual Search for Print Marks</h2>
+        <a href="{{ '/browse.html' | relative_url }}" class="small">Looking for metadata filters? Browse all marks &rarr;</a>
+    </div>
     <p class="mb-4">
-        Upload an image — or describe what you are looking for — to find similar items inside this collection.
+        Find matching chop marks and blind stamps by uploading a photo or scan (reverse image search), or by describing what the mark looks like in your own words.
     </p>
 
     <div id="rl-intro" class="card mb-4">
         <div class="card-body">
-            <h3>About this search</h3>
+            <h3 class="h5">How this visual search works</h3>
             <p>
-            This search finds the most visually similar items in the collection using embeddings. You can search two ways: upload a photo, scan, or screenshot to find look-alike images, or type a short description to find images matching your words.
+                Upload a photo, scan, or screenshot of a print mark — or type a brief visual description (such as <em>sunburst</em>, <em>baseball cap</em>, or <em>octopus</em>) — to rank the closest visual matches in the PMC Archive.
             </p>
-            <p>
-            The search runs entirely in your web browser: it computes a "fingerprint" of your image or text and compares it against pre-computed fingerprints for every item in this collection. Your image or text is never uploaded — it stays on your device.
+            <p class="mb-2">
+                <strong>Private &amp; browser-based:</strong> Everything runs locally in your web browser. Your image is never uploaded to a server and never leaves your device.
             </p>
-            <p id="rl-download-note">
-            <strong>Please note:</strong> Starting a search downloads the analysis model and collection index to your browser. This happens once; your browser caches the files for future visits.
+            <p id="rl-download-note" class="small text-body-secondary mb-3">
+                <strong>One-time download:</strong> Starting a search downloads the visual analysis model and archive index to your browser, which caches them for future visits.
             </p>
             <div class="d-flex flex-wrap gap-2">
                 <button id="rl-start-button" class="btn btn-primary" type="button" disabled>
-                Start image search
+                    Start reverse image search
                 </button>
                 <button id="rl-start-text-button" class="btn btn-outline-primary" type="button" disabled hidden>
-                Start text search
+                    Start description search
                 </button>
             </div>
             <div id="rl-intro-status" class="alert alert-danger mt-3 mb-0 py-2" role="status" hidden></div>
@@ -38,12 +80,12 @@ permalink: /embeddings.html
     <div id="rl-search-ui" class="card mb-4" hidden>
         <div class="card-body">
 
-            <ul class="nav nav-pills mb-3" id="rl-mode-nav">
+            <ul class="nav nav-pills mb-3" id="rl-mode-nav" hidden>
                 <li class="nav-item">
                     <button id="rl-mode-image" class="nav-link active" type="button">Search by image</button>
                 </li>
                 <li class="nav-item">
-                    <button id="rl-mode-text" class="nav-link" type="button" hidden>Search by text</button>
+                    <button id="rl-mode-text" class="nav-link" type="button" hidden>Search by description</button>
                 </li>
             </ul>
 
@@ -51,24 +93,69 @@ permalink: /embeddings.html
                 <div id="rl-image-enable" class="alert alert-light border" hidden>
                     <p id="rl-image-enable-note" class="mb-2"></p>
                     <button id="rl-image-enable-button" class="btn btn-sm btn-primary" type="button">
-                    Download &amp; enable image search
+                        Download &amp; enable image search
                     </button>
                 </div>
+
                 <div id="rl-image-controls" hidden>
-                    <div class="row g-3 align-items-end">
-                        <div class="col-md">
-                            <label for="rl-image-input" class="form-label">Choose an image</label>
-                            <input id="rl-image-input" class="form-control" type="file" accept="image/*" disabled />
-                        </div>
-                        <div class="col-md-auto">
-                            <button id="rl-search-button" class="btn btn-primary" type="button" disabled>
-                            Search Similar Images
-                            </button>
-                        </div>
+                    <div id="rl-dropzone" class="rl-dropzone p-3 text-center mb-3" tabindex="0" role="button" aria-label="Choose or drop a mark image">
+                        <div class="fw-semibold mb-1">Choose a photo, drag &amp; drop an image here, or paste from clipboard</div>
+                        <div class="small text-body-secondary mb-2">Supports JPG, PNG, WebP — your image stays on your device</div>
+                        <input id="rl-image-input" class="form-control form-control-sm mx-auto" style="max-width: 360px;" type="file" accept="image/*" disabled />
                     </div>
-                    <div id="rl-preview-wrap" class="mt-3" hidden>
-                        <span class="form-label d-block">Query preview</span>
-                        <img id="rl-preview" class="img-thumbnail" style="max-height: 160px" alt="Uploaded query preview" />
+
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3 small">
+                        <span class="text-body-secondary">Or try an example:</span>
+                        <button type="button" class="btn btn-outline-secondary btn-sm rl-sample-btn" data-sample-url="{{ '/objects/test/test.jpg' | relative_url }}" data-sample-label="Embossed sunburst photo">
+                            Embossed sunburst
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm rl-sample-btn" data-sample-url="{{ '/objects/test/test7.png' | relative_url }}" data-sample-label="Embossed Tamarind mark">
+                            Embossed T-mark
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm rl-sample-btn" data-sample-url="{{ '/objects/test/TestG.png' | relative_url }}" data-sample-label="Inked triangle graphic">
+                            Inked triangle
+                        </button>
+                    </div>
+
+                    <div id="rl-editor-wrap" class="border rounded p-3 bg-body-tertiary" hidden>
+                        <div class="row g-3 align-items-start">
+                            <div class="col-lg-8">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                    <span class="fw-semibold small" id="rl-image-name">Selected image</span>
+                                    <span class="badge text-bg-secondary" id="rl-crop-badge">Using full image</span>
+                                </div>
+                                <div class="rl-canvas-stage mb-2">
+                                    <canvas id="rl-crop-canvas" aria-label="Uploaded image preview. Drag to optionally select a region around a single print mark."></canvas>
+                                </div>
+                                <p id="rl-crop-hint" class="small text-body-secondary mb-2">
+                                    <strong>Optional:</strong> Drag directly on the image to draw a box tightly around a single mark (drag inside the box to move it onto another mark).
+                                </p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button id="rl-rotate-left" class="btn btn-outline-secondary btn-sm" type="button" title="Rotate 90 degrees counterclockwise">
+                                        &#8634; Rotate left
+                                    </button>
+                                    <button id="rl-rotate-right" class="btn btn-outline-secondary btn-sm" type="button" title="Rotate 90 degrees clockwise">
+                                        &#8635; Rotate right
+                                    </button>
+                                    <button id="rl-reset-crop" class="btn btn-outline-secondary btn-sm" type="button" disabled>
+                                        Use full image
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 d-flex flex-column gap-2">
+                                <div>
+                                    <span class="small fw-semibold d-block mb-1">Region to search</span>
+                                    <canvas id="rl-crop-preview-canvas" class="rl-crop-thumb" width="120" height="120" aria-label="Preview of the region that will be searched"></canvas>
+                                </div>
+                                <button id="rl-search-button" class="btn btn-primary mt-1" type="button" disabled>
+                                    Search Similar Marks
+                                </button>
+                                <p class="small text-body-secondary mb-0">
+                                    Tip: You can adjust the crop box or rotate and search again without re-uploading.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -77,26 +164,34 @@ permalink: /embeddings.html
                 <div id="rl-text-enable" class="alert alert-light border" hidden>
                     <p id="rl-text-enable-note" class="mb-2"></p>
                     <button id="rl-text-enable-button" class="btn btn-sm btn-primary" type="button">
-                    Download &amp; enable text search
+                        Download &amp; enable description search
                     </button>
                 </div>
                 <div id="rl-text-controls" hidden>
-                    <div class="row g-3 align-items-end">
+                    <div class="row g-2 align-items-end">
                         <div class="col-md">
-                            <label for="rl-text-input" class="form-label">Describe what you are looking for</label>
-                            <input id="rl-text-input" class="form-control" type="text" maxlength="200" placeholder="e.g. mine tunnel interior" disabled />
+                            <label for="rl-text-input" class="form-label">Describe the shape, symbol, or motif you see</label>
+                            <input id="rl-text-input" class="form-control" type="text" maxlength="200" placeholder="e.g. sunburst, shell, baseball cap, anchor, octopus" disabled />
                         </div>
                         <div class="col-md-auto">
-                            <button id="rl-text-search-button" class="btn btn-primary" type="button" disabled>
-                            Search by Text
+                            <button id="rl-text-search-button" class="btn btn-primary w-100" type="button" disabled>
+                                Search by Description
                             </button>
                         </div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-1 mt-2 small">
+                        <span class="text-body-secondary me-1">Try:</span>
+                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 rl-text-chip">sunburst</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 rl-text-chip">octopus</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 rl-text-chip">baseball cap</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 rl-text-chip">anchor</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 rl-text-chip">fish skeleton</button>
                     </div>
                 </div>
             </div>
 
             <div id="rl-status" class="alert alert-secondary mt-3 mb-0 py-2" role="status">
-            Loading collection data ...
+                Loading collection data ...
             </div>
             <div id="rl-progress-wrap" class="progress mt-2" style="height: 6px" hidden>
                 <div id="rl-progress" class="progress-bar" style="width: 0%"></div>
@@ -105,12 +200,51 @@ permalink: /embeddings.html
         </div>
     </div>
 
+    <div class="accordion mb-4" id="rl-tips-accordion">
+        <div class="accordion-item">
+            <h3 class="accordion-header">
+                <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#rl-tips-body" aria-expanded="false" aria-controls="rl-tips-body">
+                    Tips for better visual search results
+                </button>
+            </h3>
+            <div id="rl-tips-body" class="accordion-collapse collapse" data-bs-parent="#rl-tips-accordion">
+                <div class="accordion-body small">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <ul class="mb-0 ps-3">
+                                <li class="mb-1"><strong>Crop tightly around one mark:</strong> Drag a box on your uploaded photo to exclude print artwork, pencil signatures, paper edges, tables, or mat frames.</li>
+                                <li class="mb-1"><strong>One mark at a time:</strong> If two printer or publisher chops appear together, crop and search one first, then drag the box onto the second and search again.</li>
+                                <li class="mb-0"><strong>Use raking (angled) light for blind stamps:</strong> Shining light from the side creates crisp shadows along embossed ridges, making blind stamps much easier to match than flat overhead lighting.</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="mb-0 ps-3">
+                                <li class="mb-1"><strong>Keep the mark upright:</strong> Use the <em>Rotate left / right</em> buttons if a smartphone photo appears sideways.</li>
+                                <li class="mb-1"><strong>Try description search too:</strong> If a blind stamp is very faint or differs in style from an inked archive drawing, switching to <em>Search by description</em> (e.g., &ldquo;anchor&rdquo; or &ldquo;baseball cap&rdquo;) often surfaces the match immediately.</li>
+                                <li class="mb-0"><strong>Interpreting percentages:</strong> Match percentages show <em>relative visual ranking</em> within the archive, not proof of identity. Always scan the top 10–12 results and click through to compare alternate views on the item record.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <section id="rl-results-section" aria-live="polite" hidden>
-        <div class="d-flex justify-content-between align-items-baseline mb-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
             <h2 class="h5 mb-0">Closest matches</h2>
             <p id="rl-results-meta" class="text-body-secondary small mb-0">Waiting for your search.</p>
         </div>
         <div id="rl-results" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3"></div>
+        <div id="rl-show-more-wrap" class="text-center mt-3" hidden>
+            <button id="rl-show-more" class="btn btn-outline-primary btn-sm" type="button">
+                Show more results
+            </button>
+        </div>
+        <div id="rl-not-found-note" class="alert alert-light border mt-4 small" hidden>
+            <strong>Didn&rsquo;t find a match?</strong>
+            Try tightening your crop box, switching to <a href="#" id="rl-switch-to-text-link">description search</a>, filtering by visual terms in <a href="{{ '/browse.html' | relative_url }}">Browse &amp; Search</a>, or checking our <a href="{{ '/unknown.html' | relative_url }}">Unknown Marks</a> page (or email <a href="mailto:info@printersmarks.org">info@printersmarks.org</a>).
+        </div>
     </section>
 
 </div>
