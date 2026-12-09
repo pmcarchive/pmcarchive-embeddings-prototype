@@ -1,5 +1,6 @@
 /**
- * Embedding search page: reverse image lookup + text-to-image search.
+ * Visual Search page: reverse image lookup (with optional client-side Canvas
+ * crop & rotate) + visual description (text-to-image) search.
  *
  * Configures itself entirely from data/manifest.json (written by the build):
  * which model to load, which preprocessing profile to apply, quantization
@@ -8,9 +9,9 @@
  * updates this page with no code edits.
  *
  * The two model towers load independently so a visitor only downloads what
- * they use: the vision tower (~85 MB for CLIP) for image queries, the text
- * tower (~65 MB) for free-text queries. The intro card offers a start button
- * per mode, and the mode toggle lazy-loads the other tower on request.
+ * they use: the vision tower for image queries, the text tower for description
+ * queries. The intro card offers a start button per mode, and the mode toggle
+ * lazy-loads the other tower on request.
  */
 
 import * as transformers from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6";
@@ -22,10 +23,11 @@ import {
   embedText,
   syntheticProbeImage,
   scoreAll,
-  topK,
+  topKGrouped,
   calibratedPercent,
   QUANT_SCALE,
 } from "./embedding-core.mjs";
+import { CropEditor } from "./crop-editor.mjs";
 
 const appRoot = document.getElementById("reverse-lookup-app");
 const DATA_BASE = normalizeBase(appRoot?.dataset.dataBase || "assets/embeddings/data/");
@@ -37,6 +39,7 @@ const downloadNote = document.getElementById("rl-download-note");
 const startButton = document.getElementById("rl-start-button");
 const startTextButton = document.getElementById("rl-start-text-button");
 const searchUi = document.getElementById("rl-search-ui");
+const modeNav = document.getElementById("rl-mode-nav");
 const resultsSection = document.getElementById("rl-results-section");
 const modeImageButton = document.getElementById("rl-mode-image");
 const modeTextButton = document.getElementById("rl-mode-text");
@@ -50,44 +53,64 @@ const textEnable = document.getElementById("rl-text-enable");
 const textEnableNote = document.getElementById("rl-text-enable-note");
 const textEnableButton = document.getElementById("rl-text-enable-button");
 const textControls = document.getElementById("rl-text-controls");
+
+const dropzone = document.getElementById("rl-dropzone");
 const imageInput = document.getElementById("rl-image-input");
+const editorWrap = document.getElementById("rl-editor-wrap");
+const imageNameLabel = document.getElementById("rl-image-name");
+const cropBadge = document.getElementById("rl-crop-badge");
+const cropCanvas = document.getElementById("rl-crop-canvas");
+const cropPreviewCanvas = document.getElementById("rl-crop-preview-canvas");
+const cropHint = document.getElementById("rl-crop-hint");
+const rotateLeftButton = document.getElementById("rl-rotate-left");
+const rotateRightButton = document.getElementById("rl-rotate-right");
+const resetCropButton = document.getElementById("rl-reset-crop");
 const searchButton = document.getElementById("rl-search-button");
+const sampleButtons = Array.from(document.querySelectorAll(".rl-sample-btn"));
+
 const textInput = document.getElementById("rl-text-input");
 const textSearchButton = document.getElementById("rl-text-search-button");
+const textChips = Array.from(document.querySelectorAll(".rl-text-chip"));
+
 const statusBox = document.getElementById("rl-status");
 const progressWrap = document.getElementById("rl-progress-wrap");
 const progressBar = document.getElementById("rl-progress");
-const previewWrap = document.getElementById("rl-preview-wrap");
-const previewImage = document.getElementById("rl-preview");
 const resultsMeta = document.getElementById("rl-results-meta");
 const resultsGrid = document.getElementById("rl-results");
+const showMoreWrap = document.getElementById("rl-show-more-wrap");
+const showMoreButton = document.getElementById("rl-show-more");
+const notFoundNote = document.getElementById("rl-not-found-note");
+const switchToTextLink = document.getElementById("rl-switch-to-text-link");
 
 let manifest = null;
 let modelSpec = null;
 let blob = null;
-let indexByFilename = new Map();
+let indexByKey = new Map();
+let rowKeys = [];
+let rowRecordIds = [];
+let variantCountByRecord = new Map();
+let distinctRecordCount = 0;
 let artifactsLoaded = false;
 let imageEmbedder = null;
 let textEmbedder = null;
 let imageDevice = null;
 let textDevice = null;
-let selectedFile = null;
 let currentMode = "image";
 
-// Minimum acceptable similarity for the backend self-checks. Each check
-// re-embeds a deterministic probe (a synthetic image for the vision tower,
-// a fixed string for the text tower) and compares against the vector the
-// build computed from identical input, so the only variable measured is the
-// inference backend itself. A working backend lands near 1.0 (int8
-// quantization costs a little); a broken one produces garbage vectors that
-// score far lower.
+// Cached state for instant "Show more results" expansion without re-inference.
+let lastSearchState = null;
+
+// Minimum acceptable similarity for the backend self-checks.
 const SELF_CHECK_MIN_SCORE = 0.95;
 
-// Text-image cosine scores live far below the image-image range the
-// manifest's calibration was computed from, so text results are displayed
-// with a per-query calibration instead: floor = this percentile of the
-// query's scores across the collection, ceiling = the query's best score.
+// Per-query calibration floor percentile for text-to-image relative match badges.
 const TEXT_CALIBRATION_FLOOR_PERCENTILE = 0.05;
+
+const cropEditor = new CropEditor({
+  canvas: cropCanvas,
+  cropPreviewCanvas,
+  onChange: updateEditorStatus,
+});
 
 function normalizeBase(value) {
   return value.endsWith("/") ? value : `${value}/`;
@@ -104,9 +127,6 @@ function isExternalUrl(value) {
   return /^[a-z]+:\/\//i.test(value || "");
 }
 
-// index.json image/thumb paths are site-root-relative (leading slash
-// stripped at build time). Resolve them against data-site-root so they work
-// regardless of where this page's permalink lives.
 function resolveAssetUrl(path) {
   const value = (path || "").trim();
   if (!value) {
@@ -135,6 +155,12 @@ function resolveItemUrl(item) {
 
 function textSearchAvailable() {
   return Boolean(manifest?.text_search?.available);
+}
+
+function yieldToPaint() {
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => setTimeout(resolve, 0));
+  });
 }
 
 function setStatus(message, tone = "secondary") {
@@ -173,16 +199,12 @@ async function fetchJson(url) {
   return response.json();
 }
 
-// Pre-start: only the small manifest, so the intro can describe the actual
-// model and download sizes before the user opts in to the heavy fetches.
 async function loadManifest() {
   manifest = await fetchJson(`${DATA_BASE}manifest.json`);
   if (manifest.version !== 2) {
     throw new Error(`unsupported manifest version ${manifest.version}; rebuild with \`rake build_embeddings\``);
   }
 
-  // Guard: the page's model registry must agree with what the data was
-  // built with. A mismatch means data and page code are out of sync.
   const spec = getModelSpec(manifest.model.key);
   if (spec.hf_id !== manifest.model.hf_id || spec.dim !== manifest.model.dim) {
     throw new Error(
@@ -199,7 +221,21 @@ async function loadArtifacts() {
     return;
   }
   const indexJson = await fetchJson(`${DATA_BASE}index.json`);
-  indexByFilename = new Map(indexJson.items.map((item) => [item.filename, item]));
+  const useObjectIds =
+    Array.isArray(manifest.objectids) && manifest.objectids.length === manifest.embeddings.count;
+  rowKeys = useObjectIds ? manifest.objectids : manifest.filenames;
+  indexByKey = new Map(
+    indexJson.items.map((item) => [useObjectIds ? item.objectid : item.filename, item]),
+  );
+
+  variantCountByRecord = new Map();
+  rowRecordIds = rowKeys.map((key) => {
+    const item = indexByKey.get(key);
+    const recordId = item?.parentid || item?.objectid || key;
+    variantCountByRecord.set(recordId, (variantCountByRecord.get(recordId) || 0) + 1);
+    return recordId;
+  });
+  distinctRecordCount = variantCountByRecord.size;
 
   const binResponse = await fetch(`${DATA_BASE}${manifest.embeddings.file}`);
   if (!binResponse.ok) {
@@ -214,9 +250,6 @@ async function loadArtifacts() {
   artifactsLoaded = true;
 }
 
-// WebGPU when a usable adapter exists, WASM otherwise. Probe the adapter
-// up front: a failed session creation poisons backend state, so catching
-// afterwards is not a reliable fallback.
 async function resolveDevice(preference) {
   if (preference === "webgpu" && navigator.gpu) {
     const adapter = await navigator.gpu.requestAdapter().catch(() => null);
@@ -227,8 +260,6 @@ async function resolveDevice(preference) {
   return "wasm";
 }
 
-// Weights are always the same quantized files the build used, so embeddings
-// stay comparable across devices.
 async function loadImageModel(devicePreference) {
   const device = await resolveDevice(devicePreference);
   imageEmbedder = await loadEmbedder(transformers, manifest.model.key, {
@@ -251,12 +282,18 @@ function computeScores(queryVector) {
   return scoreAll(queryVector, blob, manifest.embeddings.count, manifest.model.dim);
 }
 
-function rankMatches(scores, calibration) {
-  return topK(scores, manifest.top_k).map((row) => ({
-    filename: manifest.filenames[row],
-    score: scores[row],
-    percent: calibratedPercent(scores[row], calibration),
-  }));
+function rankMatches(scores, calibration, limit) {
+  return topKGrouped(scores, rowRecordIds, limit).map((row) => {
+    const key = rowKeys[row];
+    const recordId = rowRecordIds[row];
+    return {
+      key,
+      recordId,
+      variantCount: variantCountByRecord.get(recordId) || 1,
+      score: scores[row],
+      percent: calibratedPercent(scores[row], calibration),
+    };
+  });
 }
 
 function perQueryCalibration(scores) {
@@ -266,9 +303,6 @@ function perQueryCalibration(scores) {
   return { floor, ceiling };
 }
 
-// Cosine of a freshly computed embedding against a build-time reference
-// vector stored (int8-quantized) in the manifest. Both sides are
-// L2-normalized, so the dot product is the similarity.
 function referenceSimilarity(queryVector, referenceVector) {
   const scale = manifest.embeddings.scale || QUANT_SCALE;
   let dot = 0;
@@ -278,11 +312,6 @@ function referenceSimilarity(queryVector, referenceVector) {
   return dot;
 }
 
-// Image self-check: regenerate the deterministic synthetic probe image
-// (identical pixels in Node and every browser — integer math, no fetch, no
-// image decoder involved) and require near-perfect similarity against the
-// vector the build computed from it. Data without the reference (older
-// builds) skips the check.
 async function verifyImageBackend() {
   const reference = manifest.self_check?.image_vector;
   if (!reference || reference.length !== manifest.model.dim) {
@@ -299,9 +328,6 @@ async function verifyImageBackend() {
   }
 }
 
-// Text self-check: re-embed the manifest's reference probe string and require
-// near-perfect similarity against its build-time vector. Data without a
-// reference vector skips the check.
 async function verifyTextBackend() {
   const reference = manifest.text_search?.reference;
   if (!reference?.vector || reference.vector.length !== manifest.model.dim) {
@@ -321,8 +347,7 @@ async function disposeImageEmbedder() {
   try {
     await imageEmbedder?.model?.dispose();
   } catch {
-    // Best-effort: a backend broken enough to fail the self-check may also
-    // fail to release its session cleanly.
+    // Best-effort cleanup
   }
   imageEmbedder = null;
   imageDevice = null;
@@ -332,16 +357,12 @@ async function disposeTextEmbedder() {
   try {
     await textEmbedder?.textModel?.dispose();
   } catch {
-    // Best-effort, as above.
+    // Best-effort cleanup
   }
   textEmbedder = null;
   textDevice = null;
 }
 
-// Load a tower with WebGPU when available, verify it against known data, and
-// fall back to WASM (re-verifying) when the self-check fails. If the other
-// tower already fell back to WASM, skip WebGPU — the driver stack has shown
-// itself untrustworthy once already.
 async function ensureImageBackend() {
   if (imageEmbedder) {
     return;
@@ -352,9 +373,6 @@ async function ensureImageBackend() {
     await loadImageModel(preference);
     ok = await verifyImageBackend();
   } catch {
-    // Session creation can fail outright on some driver stacks; a WASM
-    // attempt may still succeed (and if backend state is truly poisoned,
-    // it will fail below and surface its own error).
     ok = false;
   }
   if (ok) {
@@ -397,6 +415,34 @@ async function ensureTextBackend() {
   }
 }
 
+function updateEditorStatus({ hasImage, hasCrop, rotation, suggestCrop }) {
+  editorWrap.hidden = !hasImage;
+  searchButton.disabled = !hasImage || !imageEmbedder;
+  resetCropButton.disabled = !hasCrop;
+
+  if (!hasImage) return;
+
+  if (hasCrop) {
+    cropBadge.textContent = rotation ? `Cropped region (${rotation}°)` : "Cropped region active";
+    cropBadge.className = "badge text-bg-primary";
+    cropHint.className = "small text-body-secondary mb-2";
+    cropHint.innerHTML =
+      "Drag inside the box to move it onto another mark, drag corners to resize, or click <strong>Search Similar Marks</strong>.";
+  } else {
+    cropBadge.textContent = rotation ? `Full image (${rotation}°)` : "Using full image";
+    cropBadge.className = "badge text-bg-secondary";
+    if (suggestCrop) {
+      cropHint.className = "small text-primary mb-2";
+      cropHint.innerHTML =
+        "<strong>Tip:</strong> This photo looks large or wide — drag a box tightly around just the print mark for much better matches.";
+    } else {
+      cropHint.className = "small text-body-secondary mb-2";
+      cropHint.innerHTML =
+        "<strong>Optional:</strong> Drag directly on the image to select a single mark, or click <strong>Search Similar Marks</strong> to use the full image.";
+    }
+  }
+}
+
 function updateModeUi() {
   modeImageButton.classList.toggle("active", currentMode === "image");
   modeTextButton.classList.toggle("active", currentMode === "text");
@@ -410,14 +456,18 @@ function updateModeUi() {
 
 function setReadyStatus() {
   const count = manifest.embeddings.count;
+  const scope =
+    distinctRecordCount > 0 && distinctRecordCount < count
+      ? `${distinctRecordCount} marks (${count} images)`
+      : `${count} marks`;
   if (currentMode === "text") {
     setStatus(
-      `Ready for text search. ${count} images indexed with ${modelSpec.label} (backend: ${textDevice}).`,
+      `Ready for description search. ${scope} indexed with ${modelSpec.label} (backend: ${textDevice}).`,
       "success",
     );
   } else {
     setStatus(
-      `Ready for image search. ${count} images indexed with ${modelSpec.label}, "${manifest.preprocessing}" preprocessing (backend: ${imageDevice}).`,
+      `Ready for image search. ${scope} indexed with ${modelSpec.label}, "${manifest.preprocessing}" preprocessing (backend: ${imageDevice}).`,
       "success",
     );
   }
@@ -434,14 +484,21 @@ function setMode(mode) {
 
 function renderResults(matches, elapsedMs, badgeLabel = "match") {
   resultsGrid.replaceChildren();
-  resultsMeta.textContent = `Top ${matches.length} of ${manifest.embeddings.count} images in ${elapsedMs.toFixed(0)} ms.`;
+  const imageCount = manifest.embeddings.count;
+  const scopeLabel =
+    distinctRecordCount > 0 && distinctRecordCount < imageCount
+      ? `${distinctRecordCount} records (${imageCount} images)`
+      : `${imageCount} images`;
+  resultsMeta.textContent = `Showing top ${matches.length} of ${scopeLabel} in ${elapsedMs.toFixed(0)} ms.`;
 
   for (const match of matches) {
-    const item = indexByFilename.get(match.filename) || {
-      filename: match.filename,
-      image_path: `objects/${match.filename}`,
+    const item = indexByKey.get(match.key) || {
+      objectid: match.key,
+      filename: match.key,
+      image_path: `objects/${match.key}`,
     };
     const itemUrl = resolveItemUrl(item);
+    const displayTitle = item.title || item.filename || item.objectid;
 
     const col = document.createElement("div");
     col.className = "col";
@@ -451,17 +508,43 @@ function renderResults(matches, elapsedMs, badgeLabel = "match") {
 
     const img = document.createElement("img");
     img.src = resolveAssetUrl(item.thumb_path || item.image_path);
-    img.alt = item.title || item.filename;
+    img.alt = displayTitle;
     img.loading = "lazy";
-    img.className = "card-img-top object-fit-contain bg-body-tertiary";
-    img.style.height = "140px";
+    img.className = "card-img-top object-fit-contain bg-body-tertiary rl-result-card-img";
+    img.addEventListener("error", () => {
+      const placeholder = document.createElement("div");
+      placeholder.className =
+        "card-img-top bg-body-tertiary d-flex align-items-center justify-content-center text-body-secondary small rl-result-card-img";
+      placeholder.textContent = "Preview unavailable";
+      img.replaceWith(placeholder);
+    });
+
+    let mediaEl = img;
+    if (itemUrl) {
+      const imgLink = document.createElement("a");
+      imgLink.href = itemUrl;
+      imgLink.appendChild(img);
+      mediaEl = imgLink;
+    }
 
     const body = document.createElement("div");
-    body.className = "card-body p-2";
+    body.className = "card-body p-2 d-flex flex-column";
+
+    const badges = document.createElement("div");
+    badges.className = "d-flex flex-wrap align-items-center gap-1 mb-1";
 
     const badge = document.createElement("span");
-    badge.className = "badge text-bg-primary mb-1";
+    badge.className = "badge text-bg-primary";
     badge.textContent = `${match.percent.toFixed(0)}% ${badgeLabel}`;
+    badges.appendChild(badge);
+
+    if (match.variantCount > 1) {
+      const variantBadge = document.createElement("span");
+      variantBadge.className = "badge text-bg-light border text-body-secondary";
+      variantBadge.textContent = `${match.variantCount} views`;
+      variantBadge.title = "Matched the closest image view on this multi-image record";
+      badges.appendChild(variantBadge);
+    }
 
     const title = document.createElement("h3");
     title.className = "card-title fs-6 mb-1";
@@ -469,116 +552,251 @@ function renderResults(matches, elapsedMs, badgeLabel = "match") {
       const titleLink = document.createElement("a");
       titleLink.href = itemUrl;
       titleLink.className = "link-dark text-decoration-none";
-      titleLink.textContent = item.title || item.filename;
+      titleLink.textContent = displayTitle;
       title.appendChild(titleLink);
     } else {
-      title.textContent = item.title || item.filename;
+      title.textContent = displayTitle;
     }
 
-    body.append(badge, title);
-
-    const links = document.createElement("div");
-    links.className = "d-flex flex-wrap gap-2 small";
+    body.append(badges, title);
 
     if (itemUrl) {
+      const links = document.createElement("div");
+      links.className = "mt-auto pt-1 small";
       const itemLink = document.createElement("a");
       itemLink.href = itemUrl;
       itemLink.className = "link-primary";
-      itemLink.textContent = "View item";
+      itemLink.textContent = "View record";
       links.appendChild(itemLink);
-    }
-
-    if (links.childElementCount > 0) {
       body.appendChild(links);
     }
 
-    card.append(img, body);
+    card.append(mediaEl, body);
     col.appendChild(card);
     resultsGrid.appendChild(col);
+  }
+
+  const totalAvailable = distinctRecordCount || manifest.embeddings.count;
+  const remaining = Math.max(0, totalAvailable - matches.length);
+  if (lastSearchState && remaining > 0) {
+    const nextBatch = Math.min(manifest.top_k, remaining);
+    showMoreButton.textContent = `Show ${nextBatch} more results (${remaining} remaining)`;
+    showMoreWrap.hidden = false;
+  } else {
+    showMoreWrap.hidden = true;
+  }
+
+  notFoundNote.hidden = matches.length === 0;
+  if (switchToTextLink) {
+    switchToTextLink.hidden = !textSearchAvailable() || currentMode === "text";
+  }
+}
+
+function clearResults(metaMessage = "Waiting for your search.") {
+  lastSearchState = null;
+  resultsGrid.replaceChildren();
+  resultsMeta.textContent = metaMessage;
+  showMoreWrap.hidden = true;
+  notFoundNote.hidden = true;
+}
+
+async function loadImageIntoEditor(fileOrBlob, label, { autoSearch = false } = {}) {
+  try {
+    setStatus("Loading image preview ...", "secondary");
+    await cropEditor.loadBlob(fileOrBlob);
+    imageNameLabel.textContent = label || "Uploaded image";
+    clearResults("Image ready — click Search Similar Marks (or drag to crop first).");
+    setStatus("Image ready. Optionally drag a box around the mark, then click Search Similar Marks.", "secondary");
+    if (autoSearch && imageEmbedder) {
+      await runImageSearch();
+    }
+  } catch (error) {
+    setStatus(`Could not load image: ${error.message}`, "danger");
   }
 }
 
 async function runImageSearch() {
-  if (!selectedFile) {
-    setStatus("Select an image before searching.", "warning");
+  if (!cropEditor.hasImage()) {
+    setStatus("Choose or drop an image before searching.", "warning");
     return;
   }
 
   searchButton.disabled = true;
-  setStatus("Computing query embedding ...", "info");
+  setStatus(cropEditor.hasCrop() ? "Analyzing selected region ..." : "Analyzing image ...", "info");
+  await yieldToPaint();
   const start = performance.now();
 
   try {
-    const image = await transformers.RawImage.fromBlob(selectedFile);
+    const queryBlob = await cropEditor.exportBlob();
+    const image = await transformers.RawImage.fromBlob(queryBlob);
     const queryVector = await embedImage(imageEmbedder, image, manifest.preprocessing);
-    const matches = rankMatches(computeScores(queryVector), manifest.score_calibration);
+    const scores = computeScores(queryVector);
+    const elapsedMs = performance.now() - start;
 
-    renderResults(matches, performance.now() - start);
-    setStatus("Done. Select another image to search again.", "success");
+    lastSearchState = {
+      scores,
+      calibration: manifest.score_calibration,
+      badgeLabel: "match",
+      elapsedMs,
+      limit: manifest.top_k,
+    };
+
+    const matches = rankMatches(scores, manifest.score_calibration, lastSearchState.limit);
+    renderResults(matches, elapsedMs, "match");
+    setStatus(
+      cropEditor.hasCrop()
+        ? "Done. Move or resize the crop box to search another mark, or upload a new photo."
+        : "Done. Drag a box around the mark to refine your search, or upload another image.",
+      "success",
+    );
   } catch (error) {
     setStatus(`Search failed: ${error.message}`, "danger");
-    resultsMeta.textContent = "Unable to compute results.";
-    resultsGrid.replaceChildren();
+    clearResults("Unable to compute results.");
   } finally {
-    searchButton.disabled = false;
+    searchButton.disabled = !cropEditor.hasImage();
   }
 }
 
 async function runTextSearch() {
   const query = textInput.value.trim();
   if (!query) {
-    setStatus("Type a few words describing what you are looking for.", "warning");
+    setStatus("Type a few words describing the mark you are looking for.", "warning");
     return;
   }
 
   textSearchButton.disabled = true;
-  setStatus("Computing text embedding ...", "info");
+  setStatus("Analyzing description ...", "info");
+  await yieldToPaint();
   const start = performance.now();
 
   try {
     const queryVector = await embedText(textEmbedder, query);
     const scores = computeScores(queryVector);
-    // "Relative match": how much better than the field, not the same scale
-    // as image-mode percentages.
-    const matches = rankMatches(scores, perQueryCalibration(scores));
+    const calibration = perQueryCalibration(scores);
+    const elapsedMs = performance.now() - start;
 
-    renderResults(matches, performance.now() - start, "relative match");
+    lastSearchState = {
+      scores,
+      calibration,
+      badgeLabel: "relative match",
+      elapsedMs,
+      limit: manifest.top_k,
+    };
+
+    const matches = rankMatches(scores, calibration, lastSearchState.limit);
+    renderResults(matches, elapsedMs, "relative match");
     setStatus(`Done. Results for "${query}" — edit the description to search again.`, "success");
   } catch (error) {
     setStatus(`Search failed: ${error.message}`, "danger");
-    resultsMeta.textContent = "Unable to compute results.";
-    resultsGrid.replaceChildren();
+    clearResults("Unable to compute results.");
   } finally {
     textSearchButton.disabled = false;
   }
 }
 
-function handleFileSelection(event) {
-  const [file] = event.target.files || [];
-  selectedFile = file || null;
-
-  if (!selectedFile) {
-    previewWrap.hidden = true;
-    previewImage.removeAttribute("src");
-    searchButton.disabled = true;
-    setStatus("No image selected.");
-    return;
-  }
-
-  const previewUrl = URL.createObjectURL(selectedFile);
-  previewImage.onload = () => URL.revokeObjectURL(previewUrl);
-  previewImage.src = previewUrl;
-  previewWrap.hidden = false;
-  resultsGrid.replaceChildren();
-  resultsMeta.textContent = "Image ready.";
-  setStatus("Ready to search.", "secondary");
-  searchButton.disabled = false;
+function handleShowMore() {
+  if (!lastSearchState) return;
+  lastSearchState.limit += manifest.top_k;
+  const matches = rankMatches(
+    lastSearchState.scores,
+    lastSearchState.calibration,
+    lastSearchState.limit,
+  );
+  renderResults(matches, lastSearchState.elapsedMs, lastSearchState.badgeLabel);
 }
 
-// Post-start: fetch the collection index + embeddings once, then download
-// only the tower for the mode the visitor chose. On failure the intro card
-// returns with the error and enabled start buttons, so a transient problem
-// (network blip, CDN hiccup) is retryable without reloading the page.
+function handleFileSelection(event) {
+  const [file] = event.target.files || [];
+  if (!file) return;
+  loadImageIntoEditor(file, file.name);
+}
+
+function wireDropzoneAndPaste() {
+  dropzone.addEventListener("click", (event) => {
+    if (event.target !== imageInput && !imageInput.disabled) {
+      imageInput.click();
+    }
+  });
+  dropzone.addEventListener("keydown", (event) => {
+    if ((event.key === "Enter" || event.key === " ") && !imageInput.disabled) {
+      event.preventDefault();
+      imageInput.click();
+    }
+  });
+
+  for (const eventName of ["dragenter", "dragover"]) {
+    dropzone.addEventListener(eventName, (event) => {
+      event.preventDefault();
+      if (!imageInput.disabled) {
+        dropzone.classList.add("rl-dropzone-active");
+      }
+    });
+  }
+  for (const eventName of ["dragleave", "drop"]) {
+    dropzone.addEventListener(eventName, (event) => {
+      event.preventDefault();
+      dropzone.classList.remove("rl-dropzone-active");
+    });
+  }
+  dropzone.addEventListener("drop", (event) => {
+    if (imageInput.disabled) return;
+    const files = event.dataTransfer?.files;
+    const imageFile = files && Array.from(files).find((f) => f.type.startsWith("image/"));
+    if (imageFile) {
+      loadImageIntoEditor(imageFile, imageFile.name);
+    } else {
+      setStatus("Please drop an image file (JPG, PNG, WebP).", "warning");
+    }
+  });
+
+  document.addEventListener("paste", (event) => {
+    if (currentMode !== "image" || !imageEmbedder || imageInput.disabled) return;
+    const items = event.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith("image/")) {
+        const file = item.getAsFile();
+        if (file) {
+          event.preventDefault();
+          loadImageIntoEditor(file, "Pasted image");
+          return;
+        }
+      }
+    }
+  });
+}
+
+function wireSampleButtons() {
+  for (const button of sampleButtons) {
+    button.addEventListener("click", async () => {
+      const url = button.dataset.sampleUrl;
+      const label = button.dataset.sampleLabel || "Sample mark";
+      if (!url || !imageEmbedder) return;
+      try {
+        setStatus(`Loading example (${label}) ...`, "secondary");
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const sampleBlob = await response.blob();
+        await loadImageIntoEditor(sampleBlob, `Example: ${label}`, { autoSearch: true });
+      } catch (error) {
+        setStatus(`Could not load example image: ${error.message}`, "warning");
+      }
+    });
+  }
+}
+
+function wireTextChips() {
+  for (const chip of textChips) {
+    chip.addEventListener("click", () => {
+      if (textInput.disabled || textSearchButton.disabled) return;
+      textInput.value = chip.textContent.trim();
+      runTextSearch();
+    });
+  }
+}
+
 async function startMode(mode) {
   startButton.disabled = true;
   startTextButton.disabled = true;
@@ -617,8 +835,6 @@ async function startMode(mode) {
   }
 }
 
-// Lazy-enable the tower the visitor did not start with, from inside its
-// mode panel, with its own consent button.
 async function enableImageMode() {
   imageEnableButton.disabled = true;
   try {
@@ -647,7 +863,7 @@ async function enableTextMode() {
     setReadyStatus();
   } catch (error) {
     hideProgress();
-    setStatus(`Could not enable text search: ${error.message} — you can try again.`, "danger");
+    setStatus(`Could not enable description search: ${error.message} — you can try again.`, "danger");
     textEnableButton.disabled = false;
   }
 }
@@ -670,27 +886,26 @@ async function init() {
     const textMb = manifest.text_search?.approx_download_mb;
 
     let note =
-      `Starting the image search downloads the ${spec.label} image-analysis model ` +
-      `(about ${spec.approx_download_mb} MB) and the collection index for ` +
-      `${manifest.embeddings.count} images to your browser.`;
+      `One-time download: Reverse image search downloads the ${spec.label} visual model ` +
+      `(~${spec.approx_download_mb} MB) and index for ${manifest.embeddings.count} mark images.`;
     if (textAvailable) {
       note +=
-        ` Starting the text search instead downloads a smaller language model ` +
-        `(about ${textMb} MB) — only what you choose is downloaded.`;
+        ` Description search downloads a separate language model (~${textMb} MB) — only the mode you choose is downloaded.`;
     }
-    note += ` Downloads happen once; your browser caches the files for future visits.`;
+    note += ` Your browser caches these files for future visits.`;
     downloadNote.textContent = note;
 
     imageEnableNote.textContent =
-      `Image search needs the ${spec.label} image-analysis model ` +
-      `(about ${spec.approx_download_mb} MB, downloaded once and cached by your browser).`;
+      `Reverse image search needs the ${spec.label} visual model ` +
+      `(~${spec.approx_download_mb} MB, downloaded once and cached by your browser).`;
     textEnableNote.textContent =
-      `Text search needs the ${spec.label} language model ` +
-      `(about ${textMb} MB, downloaded once and cached by your browser).`;
+      `Description search needs the ${spec.label} language model ` +
+      `(~${textMb} MB, downloaded once and cached by your browser).`;
 
     if (textAvailable) {
       startTextButton.hidden = false;
       startTextButton.disabled = false;
+      modeNav.hidden = false;
       modeTextButton.hidden = false;
     }
 
@@ -701,14 +916,34 @@ async function init() {
     modeTextButton.addEventListener("click", () => setMode("text"));
     imageEnableButton.addEventListener("click", enableImageMode);
     textEnableButton.addEventListener("click", enableTextMode);
+
     imageInput.addEventListener("change", handleFileSelection);
+    rotateLeftButton.addEventListener("click", () => cropEditor.rotate(-90));
+    rotateRightButton.addEventListener("click", () => cropEditor.rotate(90));
+    resetCropButton.addEventListener("click", () => cropEditor.resetCrop());
     searchButton.addEventListener("click", runImageSearch);
+    showMoreButton.addEventListener("click", handleShowMore);
+
+    if (switchToTextLink) {
+      switchToTextLink.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (textSearchAvailable()) {
+          setMode("text");
+          searchUi.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
     textSearchButton.addEventListener("click", runTextSearch);
     textInput.addEventListener("keydown", (event) => {
       if (event.key === "Enter" && !textSearchButton.disabled) {
         runTextSearch();
       }
     });
+
+    wireDropzoneAndPaste();
+    wireSampleButtons();
+    wireTextChips();
   } catch (error) {
     introStatus.textContent = `This search is unavailable: ${error.message}`;
     introStatus.hidden = false;

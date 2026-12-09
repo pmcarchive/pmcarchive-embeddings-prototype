@@ -1,11 +1,25 @@
 require "fileutils"
 require "shellwords"
+require "yaml"
 
 PROJECT_ROOT = File.expand_path("..", __dir__)
+EMBEDDINGS_CONFIG = File.join(PROJECT_ROOT, "embeddings", "config-embeddings.yml")
 SCRIPTS_DIR = File.join(PROJECT_ROOT, "embeddings", "scripts")
 DATA_DIR = File.join(PROJECT_ROOT, "assets", "embeddings", "data")
+DEFAULT_OBJECTS_CACHE_DIR = File.join("embeddings", "scripts", ".cache", "images")
 NODE_MODULES = File.join(SCRIPTS_DIR, "node_modules")
 MIN_NODE_MAJOR = 18
+
+
+def objects_cache_dir
+  configured = nil
+  if File.exist?(EMBEDDINGS_CONFIG)
+    yaml = YAML.safe_load(File.read(EMBEDDINGS_CONFIG)) || {}
+    configured = yaml["objects_cache_dir"]
+  end
+  rel = (configured && !configured.to_s.strip.empty?) ? configured.to_s.strip : DEFAULT_OBJECTS_CACHE_DIR
+  File.expand_path(rel, PROJECT_ROOT)
+end
 
 
 # Cross-platform executable lookup (command -v is POSIX-only).
@@ -80,7 +94,24 @@ task :setup_embeddings do
 end
 
 
-desc "Generate embedding artifacts for browser search (edit embeddings/config-embeddings.yml first)"
+desc "Prefetch remote object_location images into local cache (pass [force] to re-download)"
+task :fetch_objects, [:mode] do |_t, args|
+  Rake::Task[:setup_embeddings].invoke unless File.directory?(NODE_MODULES)
+
+  node_cmd = find_node!
+  fetch_script = File.join(SCRIPTS_DIR, "fetch_objects.mjs")
+  abort("Missing fetch script: #{fetch_script}") unless File.exist?(fetch_script)
+
+  mode = (args[:mode] || "").to_s.strip.downcase
+  extra_flags = %w[force refresh].include?(mode) ? " --force" : ""
+
+  Dir.chdir(SCRIPTS_DIR) do
+    sh("#{Shellwords.escape(node_cmd)} fetch_objects.mjs#{extra_flags}")
+  end
+end
+
+
+desc "Generate embedding artifacts for browser search (auto-fetches missing remote images)"
 task :build_embeddings do
   Rake::Task[:setup_embeddings].invoke unless File.directory?(NODE_MODULES)
 
@@ -88,7 +119,7 @@ task :build_embeddings do
   build_script = File.join(SCRIPTS_DIR, "build_embeddings.mjs")
   abort("Missing build script: #{build_script}") unless File.exist?(build_script)
 
-  puts "Running preprocessing (first run downloads model weights) ..."
+  puts "Running preprocessing (first run downloads remote objects and model weights) ..."
   Dir.chdir(SCRIPTS_DIR) do
     sh("#{Shellwords.escape(node_cmd)} build_embeddings.mjs")
   end
@@ -108,5 +139,17 @@ task :clean_data do
   else
     FileUtils.rm_f(existing)
     puts "Removed #{existing.length} generated artifact(s)."
+  end
+end
+
+
+desc "Remove cached remote object images"
+task :clean_cache do
+  cache_dir = objects_cache_dir
+  if Dir.exist?(cache_dir)
+    FileUtils.rm_rf(cache_dir)
+    puts "Removed cached remote images directory: #{cache_dir}"
+  else
+    puts "No cached remote images found at #{cache_dir}."
   end
 end

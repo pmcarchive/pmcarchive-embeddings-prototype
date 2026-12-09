@@ -5,6 +5,7 @@
   "description": "Preprocessing pipeline: builds browser-ready image embedding artifacts with Transformers.js",
   "type": "module",
   "scripts": {
+    "fetch": "node fetch_objects.mjs",
     "build": "node build_embeddings.mjs",
     "eval": "node eval_retrieval.mjs"
   },

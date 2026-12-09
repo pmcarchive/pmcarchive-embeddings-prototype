@@ -17,13 +17,25 @@
  * filled by Apple MobileCLIP-S0, whose image tower is a MobileNet-family network.
  */
 export const MODEL_REGISTRY = {
-  dinov2: {
-    hf_id: "Xenova/dinov2-small",
-    dim: 384,
+  siglip: {
+    hf_id: "Xenova/siglip-base-patch16-224",
+    dim: 768,
     dtype: "q8",
-    embedding_source: "cls_token",
-    label: "DINOv2-small",
-    approx_download_mb: 24,
+    embedding_source: "siglip_pooler",
+    label: "SigLIP Base (Patch 16)",
+    approx_download_mb: 100,
+    supports_text: true,
+    text_approx_download_mb: 111,
+  },
+  "clip-b16": {
+    hf_id: "Xenova/clip-vit-base-patch16",
+    dim: 512,
+    dtype: "q8",
+    embedding_source: "image_embeds",
+    label: "CLIP ViT-B/16",
+    approx_download_mb: 88,
+    supports_text: true,
+    text_approx_download_mb: 65,
   },
   clip: {
     hf_id: "Xenova/clip-vit-base-patch32",
@@ -31,9 +43,17 @@ export const MODEL_REGISTRY = {
     dtype: "q8",
     embedding_source: "image_embeds",
     label: "CLIP ViT-B/32",
-    approx_download_mb: 85,
+    approx_download_mb: 89,
     supports_text: true,
     text_approx_download_mb: 65,
+  },
+  dinov2: {
+    hf_id: "Xenova/dinov2-small",
+    dim: 384,
+    dtype: "q8",
+    embedding_source: "cls_token",
+    label: "DINOv2-small",
+    approx_download_mb: 24,
   },
   mobilenet: {
     hf_id: "Xenova/mobileclip_s0",
@@ -45,7 +65,10 @@ export const MODEL_REGISTRY = {
   },
 };
 
-export const PREPROCESSING_PROFILES = ["standard", "lineart", "binary"];
+export const PREPROCESSING_PROFILES = ["standard", "lineart", "binary", "adaptive"];
+
+/** Cap longest edge before JS pixel loops (prevents 12–16 MP phone uploads from stalling browsers). */
+export const MAX_PREPROCESS_DIM = 512;
 
 /** Fixed int8 quantization scale for L2-normalized vectors (values in [-1, 1]). */
 export const QUANT_SCALE = 127;
@@ -70,10 +93,14 @@ export function getModelSpec(key) {
 export async function loadEmbedder(transformers, key, options = {}) {
   const spec = getModelSpec(key);
   const processor = await transformers.AutoProcessor.from_pretrained(spec.hf_id, options);
-  const ModelClass =
-    spec.embedding_source === "image_embeds"
-      ? transformers.CLIPVisionModelWithProjection
-      : transformers.AutoModel;
+  let ModelClass;
+  if (spec.embedding_source === "image_embeds") {
+    ModelClass = transformers.CLIPVisionModelWithProjection;
+  } else if (spec.embedding_source === "siglip_pooler") {
+    ModelClass = transformers.SiglipVisionModel;
+  } else {
+    ModelClass = transformers.AutoModel;
+  }
   const model = await ModelClass.from_pretrained(spec.hf_id, {
     dtype: spec.dtype,
     ...options,
@@ -83,10 +110,10 @@ export async function loadEmbedder(transformers, key, options = {}) {
 
 /**
  * Load tokenizer + text tower for a registry key with a text encoder.
- * CLIP-family models project text into the same embedding space as images,
- * so a text query can be scored against the existing image vectors.
+ * CLIP- and SigLIP-family models project text into the same embedding space as
+ * images, so a text query can be scored against the existing image vectors.
  * @param {object} transformers - the @huggingface/transformers namespace.
- * @param {string} key - registry key with `supports_text` (currently: clip).
+ * @param {string} key - registry key with `supports_text` (siglip | clip-b16 | clip).
  * @param {object} [options] - passed through to from_pretrained (e.g.
  *   progress_callback, device).
  * @returns {Promise<{tokenizer, textModel, spec}>} a "text embedder".
@@ -94,10 +121,14 @@ export async function loadEmbedder(transformers, key, options = {}) {
 export async function loadTextEmbedder(transformers, key, options = {}) {
   const spec = getModelSpec(key);
   if (!spec.supports_text) {
-    throw new Error(`model "${key}" has no text tower; text search requires a CLIP-family model`);
+    throw new Error(`model "${key}" has no text tower; text search requires a vision-language model (siglip, clip-b16, clip)`);
   }
   const tokenizer = await transformers.AutoTokenizer.from_pretrained(spec.hf_id, options);
-  const textModel = await transformers.CLIPTextModelWithProjection.from_pretrained(spec.hf_id, {
+  const TextModelClass =
+    spec.embedding_source === "siglip_pooler"
+      ? transformers.SiglipTextModel
+      : transformers.CLIPTextModelWithProjection;
+  const textModel = await TextModelClass.from_pretrained(spec.hf_id, {
     dtype: spec.dtype,
     ...options,
   });
@@ -106,7 +137,7 @@ export async function loadTextEmbedder(transformers, key, options = {}) {
 
 /**
  * Compute an L2-normalized Float32Array embedding for a free-text query,
- * in the same space as embedImage() vectors for CLIP-family models.
+ * in the same space as embedImage() vectors for CLIP/SigLIP models.
  * @param {{tokenizer, textModel, spec}} textEmbedder - from loadTextEmbedder().
  */
 export async function embedText(textEmbedder, query) {
@@ -115,9 +146,14 @@ export async function embedText(textEmbedder, query) {
   if (!text) {
     throw new Error("text query is empty");
   }
-  const inputs = tokenizer([text], { padding: true, truncation: true });
+  const isSiglip = spec.embedding_source === "siglip_pooler";
+  // SigLIP was trained with fixed max-length padding; CLIP uses dynamic padding.
+  const inputs = tokenizer([text], {
+    padding: isSiglip ? "max_length" : true,
+    truncation: true,
+  });
   const outputs = await textModel(inputs);
-  const vector = outputs.text_embeds.data;
+  const vector = isSiglip ? outputs.pooler_output.data : outputs.text_embeds.data;
   if (vector.length !== spec.dim) {
     throw new Error(`expected ${spec.dim}-dim text embedding, got ${vector.length}`);
   }
@@ -156,20 +192,75 @@ export function syntheticProbeImage(RawImageClass, size = 224) {
  * Apply a preprocessing profile to a RawImage, returning a new 3-channel
  * RawImage. Runs before the model's own processor on both build and query
  * sides so the two stay in lockstep.
+ *
+ * Oversized inputs (e.g., 12–16 MP smartphone photos) are deterministically
+ * downscaled to MAX_PREPROCESS_DIM before pixel loops, preventing browser
+ * memory spikes while keeping Node and browser outputs identical.
+ *
+ * Padding to square runs *after* contrast/thresholding so white aspect-ratio
+ * borders never bias histograms or Otsu thresholds.
  */
 export function applyProfile(rawImage, profile) {
   if (!PREPROCESSING_PROFILES.includes(profile)) {
     throw new Error(`Unknown preprocessing profile "${profile}". Supported: ${PREPROCESSING_PROFILES.join(", ")}`);
   }
-  let image = flattenToWhite(rawImage);
+  let image = flattenToWhite(downscaleMax(rawImage, MAX_PREPROCESS_DIM));
   if (profile === "lineart" || profile === "binary") {
     image = contrastStretchGray(image);
+  } else if (profile === "adaptive") {
+    image = adaptiveFlattenGray(image);
   }
-  image = padToSquare(image);
   if (profile === "binary") {
     image = binarizeOtsu(image);
   }
-  return image;
+  return padToSquare(image);
+}
+
+/**
+ * Deterministic bilinear downscale capping the longest edge to `maxDim`.
+ * Keeps build (Node) and query (browser) identical without platform-specific
+ * canvas/sharp resampling differences.
+ */
+function downscaleMax(rawImage, maxDim = MAX_PREPROCESS_DIM) {
+  const { width, height, channels, data } = rawImage;
+  const longest = Math.max(width, height);
+  if (longest <= maxDim) {
+    return rawImage;
+  }
+  const scale = maxDim / longest;
+  const newW = Math.max(1, Math.round(width * scale));
+  const newH = Math.max(1, Math.round(height * scale));
+  const out = new Uint8ClampedArray(newW * newH * channels);
+
+  const xRatio = width / newW;
+  const yRatio = height / newH;
+  for (let y = 0; y < newH; y += 1) {
+    const sy = Math.min(height - 1, (y + 0.5) * yRatio - 0.5);
+    const y0 = Math.max(0, Math.floor(sy));
+    const y1 = Math.min(height - 1, y0 + 1);
+    const wy = Math.max(0, sy - y0);
+
+    for (let x = 0; x < newW; x += 1) {
+      const sx = Math.min(width - 1, (x + 0.5) * xRatio - 0.5);
+      const x0 = Math.max(0, Math.floor(sx));
+      const x1 = Math.min(width - 1, x0 + 1);
+      const wx = Math.max(0, sx - x0);
+
+      const dst = (y * newW + x) * channels;
+      const i00 = (y0 * width + x0) * channels;
+      const i10 = (y0 * width + x1) * channels;
+      const i01 = (y1 * width + x0) * channels;
+      const i11 = (y1 * width + x1) * channels;
+
+      for (let c = 0; c < channels; c += 1) {
+        const top = data[i00 + c] * (1 - wx) + data[i10 + c] * wx;
+        const bot = data[i01 + c] * (1 - wx) + data[i11 + c] * wx;
+        out[dst + c] = Math.round(top * (1 - wy) + bot * wy);
+      }
+    }
+  }
+  const ImageClass = rawImage.constructor;
+  return new ImageClass(out, newW, newH, channels);
 }
 
 /** Composite transparency over white and return an RGB image. */
@@ -241,6 +332,115 @@ function contrastStretchGray(rgbImage) {
   const out = new Uint8ClampedArray(pixels * 3);
   for (let i = 0; i < pixels; i += 1) {
     const stretched = ((gray[i] - low) * 255) / range;
+    const dst = i * 3;
+    out[dst] = out[dst + 1] = out[dst + 2] = stretched;
+  }
+  return newImageLike(rgbImage, out, width, height);
+}
+
+/** Separable box blur for fast O(N) local background estimation. */
+function boxBlurGray(gray, width, height, radius) {
+  const tmp = new Float32Array(width * height);
+  const out = new Float32Array(width * height);
+  const r = Math.max(1, radius);
+
+  for (let y = 0; y < height; y += 1) {
+    const row = y * width;
+    let sum = 0;
+    let count = 0;
+    for (let x = 0; x <= Math.min(r, width - 1); x += 1) {
+      sum += gray[row + x];
+      count += 1;
+    }
+    for (let x = 0; x < width; x += 1) {
+      tmp[row + x] = sum / count;
+      const addX = x + r + 1;
+      if (addX < width) {
+        sum += gray[row + addX];
+        count += 1;
+      }
+      const remX = x - r;
+      if (remX >= 0) {
+        sum -= gray[row + remX];
+        count -= 1;
+      }
+    }
+  }
+
+  for (let x = 0; x < width; x += 1) {
+    let sum = 0;
+    let count = 0;
+    for (let y = 0; y <= Math.min(r, height - 1); y += 1) {
+      sum += tmp[y * width + x];
+      count += 1;
+    }
+    for (let y = 0; y < height; y += 1) {
+      out[y * width + x] = sum / count;
+      const addY = y + r + 1;
+      if (addY < height) {
+        sum += tmp[addY * width + x];
+        count += 1;
+      }
+      const remY = y - r;
+      if (remY >= 0) {
+        sum -= tmp[remY * width + x];
+        count -= 1;
+      }
+    }
+  }
+
+  return out;
+}
+
+/**
+ * Local illumination flattening (high-pass background removal) + 2–98%
+ * contrast stretch. Removes uneven raking-light illumination gradients across
+ * textured paper while preserving local emboss relief and crisp mark shapes.
+ */
+function adaptiveFlattenGray(rgbImage) {
+  const { width, height, data } = rgbImage;
+  const pixels = width * height;
+  const gray = new Uint8ClampedArray(pixels);
+  for (let i = 0; i < pixels; i += 1) {
+    const src = i * 3;
+    gray[i] = Math.round(0.299 * data[src] + 0.587 * data[src + 1] + 0.114 * data[src + 2]);
+  }
+  const radius = Math.max(8, Math.round(Math.min(width, height) * 0.12));
+  const bg = boxBlurGray(gray, width, height, radius);
+
+  const flat = new Uint8ClampedArray(pixels);
+  const histogram = new Uint32Array(256);
+  for (let i = 0; i < pixels; i += 1) {
+    const v = Math.max(0, Math.min(255, Math.round(gray[i] - bg[i] + 200)));
+    flat[i] = v;
+    histogram[v] += 1;
+  }
+
+  const lowTarget = pixels * 0.02;
+  const highTarget = pixels * 0.98;
+  let low = 0;
+  let high = 255;
+  let cumulative = 0;
+  for (let value = 0; value < 256; value += 1) {
+    cumulative += histogram[value];
+    if (cumulative >= lowTarget) {
+      low = value;
+      break;
+    }
+  }
+  cumulative = 0;
+  for (let value = 0; value < 256; value += 1) {
+    cumulative += histogram[value];
+    if (cumulative >= highTarget) {
+      high = value;
+      break;
+    }
+  }
+
+  const range = Math.max(1, high - low);
+  const out = new Uint8ClampedArray(pixels * 3);
+  for (let i = 0; i < pixels; i += 1) {
+    const stretched = ((flat[i] - low) * 255) / range;
     const dst = i * 3;
     out[dst] = out[dst + 1] = out[dst + 2] = stretched;
   }
@@ -342,6 +542,8 @@ export async function embedImage(embedder, rawImage, profile) {
   let vector;
   if (spec.embedding_source === "image_embeds") {
     vector = outputs.image_embeds.data;
+  } else if (spec.embedding_source === "siglip_pooler") {
+    vector = outputs.pooler_output.data;
   } else {
     // cls_token: last_hidden_state is [1, tokens, dim]; the CLS token is
     // token 0, so its values are the first `dim` entries.
@@ -413,6 +615,34 @@ export function topK(scores, k) {
   const order = Array.from(scores.keys());
   order.sort((a, b) => scores[b] - scores[a] || a - b);
   return order.slice(0, Math.min(k, order.length));
+}
+
+/**
+ * Indices of the top-k distinct parent records, descending by each record's
+ * highest-scoring image variant. Compound objects with multiple embedded child
+ * views are scored at image level and deduplicated by `recordIds[row]`
+ * (`parentid || objectid`), keeping the best-matching child view per record.
+ */
+export function topKGrouped(scores, recordIds, k) {
+  if (recordIds.length !== scores.length) {
+    throw new Error(`recordIds length ${recordIds.length} does not match scores length ${scores.length}`);
+  }
+  const order = Array.from(scores.keys());
+  order.sort((a, b) => scores[b] - scores[a] || a - b);
+  const seen = new Set();
+  const bestRows = [];
+  for (const row of order) {
+    const recordId = recordIds[row];
+    if (seen.has(recordId)) {
+      continue;
+    }
+    seen.add(recordId);
+    bestRows.push(row);
+    if (bestRows.length >= k) {
+      break;
+    }
+  }
+  return bestRows;
 }
 
 /**

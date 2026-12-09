@@ -1,11 +1,18 @@
-filename,match_title,matchid
+filename,match_title,objectid
 TestA.jpg,Graphicstudio USF,10003
 TestB.jpg,London Arts Group,10015
-TestC.jpg,Graphicstudio USF and Julio Juristo,
+TestC.jpg,Graphicstudio USF and Julio Juristo,10003
 TestD.jpg,Patrick Masterson / Mad Cap Press,10219
 TestE.jpg,Vermillion Editions Limited,10218
 TestF.png,London Arts Group,10015
 TestG.png,Vermillion Editions Limited,10218
 TestH.jpeg,Anchor Graphics,10222
-TestI.jpeg,Tamarind Institute and Nebojša Lazić,
+TestI.jpeg,Tamarind Institute and Nebojša Lazić,10001;10060
 TestJ.png,Cirrus Editions,10224
+test.jpg,Graphicstudio USF,10003
+test2.jpg,,10015
+test4.jpg,,10004
+test5.png,,10019
+test6.png,,10087
+test7.png,,10001
+test8.png,,10006

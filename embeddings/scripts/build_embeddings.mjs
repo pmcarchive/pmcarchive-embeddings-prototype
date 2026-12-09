@@ -13,18 +13,13 @@
  *   - preprocess.log   plain-text build summary
  */
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
-import { basename, dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 
 import * as transformers from "@huggingface/transformers";
-import { parse as parseCsv } from "csv-parse/sync";
-import { parse as parseYaml } from "yaml";
 import Ajv2020 from "ajv/dist/2020.js";
 
 import {
-  MODEL_REGISTRY,
-  PREPROCESSING_PROFILES,
   QUANT_SCALE,
   getModelSpec,
   loadEmbedder,
@@ -34,167 +29,22 @@ import {
   syntheticProbeImage,
   quantize,
 } from "../../assets/embeddings/embedding-core.mjs";
+import {
+  SCHEMAS_DIR,
+  fail,
+  normalizeText,
+  loadConfig,
+  loadMetadata,
+  resolveObjectFiles,
+  readImageSafe,
+} from "./lib/object_loader.mjs";
 
-const SUPPORTED_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff", ".gif"]);
 const CARD_FIELDS = ["title"];
 const CALIBRATION_FLOOR_PERCENTILE = 0.05;
 // Fixed probe string whose build-time embedding lets the browser verify its
 // text backend: re-embedding it in the browser must land near the stored
 // vector. The string itself is arbitrary — only build/browser agreement matters.
 const TEXT_REFERENCE_QUERY = "a photograph";
-const EMBEDDINGS_CONFIG_FILE = "config-embeddings.yml";
-const COLLECTION_CONFIG_FILE = "_config.yml";
-
-const EMBEDDINGS_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const REPO_ROOT = resolve(EMBEDDINGS_ROOT, "..");
-const SCHEMAS_DIR = join(EMBEDDINGS_ROOT, "scripts", "schemas");
-const EMBEDDINGS_CONFIG_PATH = join(EMBEDDINGS_ROOT, EMBEDDINGS_CONFIG_FILE);
-const COLLECTION_CONFIG_PATH = join(REPO_ROOT, COLLECTION_CONFIG_FILE);
-
-function fail(message) {
-  console.error(`Error: ${message}`);
-  process.exit(1);
-}
-
-function loadYaml(path, label) {
-  if (!existsSync(path)) {
-    fail(`missing ${label}: ${path}`);
-  }
-  return parseYaml(readFileSync(path, "utf8"));
-}
-
-function resolveFromRepo(pathValue) {
-  return resolve(REPO_ROOT, pathValue);
-}
-
-function normalizeText(value) {
-  return (value ?? "").toString().trim();
-}
-
-function normalizeLower(value) {
-  return normalizeText(value).toLowerCase();
-}
-
-function loadConfig() {
-  const embeddingConfig = loadYaml(EMBEDDINGS_CONFIG_PATH, EMBEDDINGS_CONFIG_FILE);
-  const collectionConfig = loadYaml(COLLECTION_CONFIG_PATH, COLLECTION_CONFIG_FILE);
-
-  const metadataKey = (collectionConfig.metadata ?? "").toString().trim();
-  if (!metadataKey) {
-    fail(`${COLLECTION_CONFIG_FILE} is missing required "metadata" key`);
-  }
-
-  const modelKey = embeddingConfig.model ?? "dinov2";
-  if (!MODEL_REGISTRY[modelKey]) {
-    fail(`${EMBEDDINGS_CONFIG_FILE} model "${modelKey}" is not one of: ${Object.keys(MODEL_REGISTRY).join(", ")}`);
-  }
-
-  const preprocessing = embeddingConfig.preprocessing ?? "standard";
-  if (!PREPROCESSING_PROFILES.includes(preprocessing)) {
-    fail(`${EMBEDDINGS_CONFIG_FILE} preprocessing "${preprocessing}" is not one of: ${PREPROCESSING_PROFILES.join(", ")}`);
-  }
-
-  const topK = Number(embeddingConfig.top_k ?? 12);
-  if (!Number.isFinite(topK) || topK < 1) {
-    fail(`${EMBEDDINGS_CONFIG_FILE} top_k must be a positive number`);
-  }
-
-  return {
-    modelKey,
-    preprocessing,
-    objectsDir: resolveFromRepo(embeddingConfig.objects_dir ?? "objects"),
-    metadataCsv: resolveFromRepo(join("_data", `${metadataKey}.csv`)),
-    filenameField: embeddingConfig.filename_field ?? "filename",
-    outputDir: resolveFromRepo(embeddingConfig.output_dir ?? "assets/embeddings/data"),
-    topK,
-    textSearch: embeddingConfig.text_search !== false,
-  };
-}
-
-function loadMetadata(csvPath, filenameField) {
-  const rows = parseCsv(readFileSync(csvPath, "utf8"), {
-    bom: true,
-    columns: true,
-    skip_empty_lines: true,
-    trim: true,
-  });
-
-  if (!rows.length) {
-    fail(`metadata CSV has no rows: ${csvPath}`);
-  }
-
-  const requiredColumns = ["objectid", "display_template", "object_location"];
-  const header = rows[0];
-  const missingColumns = requiredColumns.filter((key) => !Object.prototype.hasOwnProperty.call(header, key));
-  if (missingColumns.length) {
-    fail(`metadata CSV is missing required column(s): ${missingColumns.join(", ")}`);
-  }
-
-  const imageRows = [];
-  const skippedRows = [];
-  const seenFilenames = new Set();
-  let nonImageRows = 0;
-
-  for (let index = 0; index < rows.length; index += 1) {
-    const row = rows[index];
-    const rowNumber = index + 2;
-
-    const objectid = normalizeText(row.objectid);
-    if (!objectid) {
-      fail(`metadata row ${rowNumber} is missing required value "objectid"`);
-    }
-
-    const displayTemplate = normalizeLower(row.display_template);
-    if (!displayTemplate) {
-      fail(`metadata row ${rowNumber} (${objectid}) is missing required value "display_template"`);
-    }
-    if (displayTemplate !== "image") {
-      nonImageRows += 1;
-      continue;
-    }
-
-    const objectLocation = normalizeText(row.object_location);
-    if (!objectLocation) {
-      fail(`metadata row ${rowNumber} (${objectid}) is missing required value "object_location"`);
-    }
-    if (/^[a-z]+:\/\//i.test(objectLocation)) {
-      skippedRows.push({ filename: objectid, reason: `external object_location not supported (${objectLocation})` });
-      continue;
-    }
-
-    const objectRelative = objectLocation.replace(/^\/+/, "");
-    const objectPath = resolveFromRepo(objectRelative);
-    if (!existsSync(objectPath)) {
-      skippedRows.push({ filename: objectid, reason: `missing object file: ${objectRelative}` });
-      continue;
-    }
-
-    const filename = normalizeText(row[filenameField]) || basename(objectRelative);
-    if (!filename) {
-      skippedRows.push({ filename: objectid, reason: `could not derive filename from field "${filenameField}" or object_location` });
-      continue;
-    }
-    if (seenFilenames.has(filename)) {
-      skippedRows.push({ filename: objectid, reason: `duplicate filename key "${filename}"; ensure ${filenameField} is unique for image rows` });
-      continue;
-    }
-
-    if (!SUPPORTED_EXTENSIONS.has(extensionOf(filename))) {
-      skippedRows.push({ filename: objectid, reason: `unsupported image extension for "${filename}"` });
-      continue;
-    }
-
-    seenFilenames.add(filename);
-    imageRows.push({ row, filename, objectPath });
-  }
-
-  return { rows, imageRows, skippedRows, nonImageRows };
-}
-
-function extensionOf(name) {
-  const dot = name.lastIndexOf(".");
-  return dot === -1 ? "" : name.slice(dot).toLowerCase();
-}
 
 // Site-relative CSV paths like "/objects/x.png" break when the page is
 // hosted from a subpath (e.g. GitHub Pages project sites), so make them
@@ -216,24 +66,29 @@ function collectionItemUrl(metadataRow) {
   const parentid = normalizeText(metadataRow.parentid);
   const baseId = parentid || objectid;
   const itemPath = `/items/${encodePathPart(baseId)}.html`;
-  if (parentid) {
+  if (parentid && parentid !== objectid) {
     return `${itemPath}#${encodePathPart(objectid)}`;
   }
   return itemPath;
 }
 
-function indexRecord(filename, metadataRow) {
+function indexRecord(imageRow) {
+  const { objectid, parentid, filename, row: metadataRow, parentRow } = imageRow;
   const record = {
+    objectid,
     filename,
     image_path: relativizePath(metadataRow.object_location) || `objects/${filename}`,
     item_url: collectionItemUrl(metadataRow),
   };
+  if (parentid) {
+    record.parentid = parentid;
+  }
   const thumb = relativizePath(metadataRow.image_thumb) || relativizePath(metadataRow.image_small);
   if (thumb) {
     record.thumb_path = thumb;
   }
   for (const field of CARD_FIELDS) {
-    const value = (metadataRow[field] ?? "").trim();
+    const value = normalizeText(metadataRow[field]) || normalizeText(parentRow?.[field]);
     if (value) {
       record[field] = value;
     }
@@ -320,32 +175,55 @@ async function main() {
   const config = loadConfig();
   const spec = getModelSpec(config.modelKey);
 
-  if (!existsSync(config.objectsDir)) {
-    fail(`missing objects directory: ${config.objectsDir}`);
-  }
-  if (!existsSync(config.metadataCsv)) {
-    fail(`missing metadata CSV: ${config.metadataCsv}`);
-  }
   mkdirSync(config.outputDir, { recursive: true });
 
   const { rows: metadataRows, imageRows, skippedRows, nonImageRows } = loadMetadata(
     config.metadataCsv,
     config.filenameField,
+    config.objectsCacheDir,
   );
 
   if (!imageRows.length) {
     fail("no image rows were selected from metadata; check display_template and object_location values");
   }
 
+  const remoteCount = imageRows.filter((entry) => entry.isRemote).length;
   console.log(`Model: ${spec.label} (${spec.hf_id}), preprocessing: ${config.preprocessing}`);
   console.log(
-    `Metadata rows: ${metadataRows.length}; image rows selected: ${imageRows.length}; non-image rows skipped by filter: ${nonImageRows}`,
+    `Metadata rows: ${metadataRows.length}; image rows selected: ${imageRows.length} ` +
+      `(${remoteCount} remote, ${imageRows.length - remoteCount} local); non-image rows skipped by filter: ${nonImageRows}`,
   );
+
+  let lastFetchLogged = 0;
+  if (remoteCount > 0) {
+    console.log(`Ensuring ${remoteCount} remote image(s) are cached in ${config.objectsCacheDir} ...`);
+  }
+  const { resolvedRows, failed: fetchFailed, stats: fetchStats } = await resolveObjectFiles(imageRows, {
+    cacheDir: config.objectsCacheDir,
+    concurrency: config.fetchConcurrency,
+    onProgress({ completed, total }) {
+      if (completed === total || completed - lastFetchLogged >= 25) {
+        lastFetchLogged = completed;
+        console.log(`  fetched ${completed}/${total}`);
+      }
+    },
+  });
+  if (remoteCount > 0) {
+    console.log(
+      `Remote objects ready: cached=${fetchStats.cached}, downloaded=${fetchStats.downloaded}, failed=${fetchStats.failed}`,
+    );
+  }
+
+  if (!resolvedRows.length) {
+    fail("no image files could be loaded for embedding; check object_location paths/URLs and network connectivity");
+  }
+
   console.log("Loading model (first run downloads weights; they are cached for later runs) ...");
   const embedder = await loadEmbedder(transformers, config.modelKey);
 
   const generatedAt = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
   const skipped = [];
+  const objectids = [];
   const filenames = [];
   const quantizedRows = [];
   const indexItems = [];
@@ -354,28 +232,34 @@ async function main() {
     skipped.push(entry);
     console.warn(`Warning: skipped ${entry.filename} - ${entry.reason}`);
   }
+  for (const entry of fetchFailed) {
+    skipped.push({ filename: entry.objectid || entry.filename, reason: entry.reason });
+    console.warn(`Warning: skipped ${entry.objectid || entry.filename} - ${entry.reason}`);
+  }
 
   let done = 0;
-  for (const imageRow of imageRows) {
+  for (const imageRow of resolvedRows) {
     done += 1;
-    const { filename, objectPath, row: metadataRow } = imageRow;
+    const { objectid, filename, objectPath } = imageRow;
     try {
-      const image = await transformers.RawImage.read(objectPath);
+      const image = await readImageSafe(transformers, objectPath);
       const vector = await embedImage(embedder, image, config.preprocessing);
+      objectids.push(objectid);
       filenames.push(filename);
       quantizedRows.push(quantize(vector));
-      indexItems.push(indexRecord(filename, metadataRow));
+      indexItems.push(indexRecord(imageRow));
     } catch (error) {
-      skipped.push({ filename, reason: `embedding failed: ${error.message}` });
-      console.warn(`Warning: skipped ${filename} - embedding failed: ${error.message}`);
+      skipped.push({ filename: objectid, reason: `embedding failed: ${error.message}` });
+      console.warn(`Warning: skipped ${objectid} - embedding failed: ${error.message}`);
       continue;
     }
-    if (done % 25 === 0 || done === imageRows.length) {
-      console.log(`  embedded ${done}/${imageRows.length}`);
+    if (done % 25 === 0 || done === resolvedRows.length) {
+      console.log(`  embedded ${done}/${resolvedRows.length}`);
     }
   }
 
-  const count = filenames.length;
+  const count = objectids.length;
+  const distinctRecords = new Set(indexItems.map((item) => item.parentid || item.objectid)).size;
   const blob = new Int8Array(count * spec.dim);
   quantizedRows.forEach((row, i) => blob.set(row, i * spec.dim));
 
@@ -400,6 +284,7 @@ async function main() {
       scale: QUANT_SCALE,
       normalized: "l2",
     },
+    objectids,
     filenames,
     score_calibration: scoreCalibration(quantizedRows, spec.dim),
     top_k: config.topK,
@@ -413,7 +298,11 @@ async function main() {
     version: 2,
     generated_at: generatedAt,
     config: { model: spec.key, preprocessing: config.preprocessing },
-    source: { objects_dir: config.objectsDir, metadata_csv: config.metadataCsv },
+    source: {
+      objects_dir: config.objectsDir,
+      objects_cache_dir: config.objectsCacheDir,
+      metadata_csv: config.metadataCsv,
+    },
     counts: {
       images_found: imageRows.length,
       metadata_rows: metadataRows.length,
@@ -447,9 +336,13 @@ async function main() {
     `model=${spec.key} (${spec.hf_id})`,
     `preprocessing=${config.preprocessing}`,
     `images_found=${imageRows.length}`,
+    `remote_images_cached=${fetchStats.cached}`,
+    `remote_images_downloaded=${fetchStats.downloaded}`,
+    `remote_images_failed=${fetchStats.failed}`,
     `metadata_rows=${metadataRows.length}`,
     `non_image_rows_filtered=${nonImageRows}`,
     `embeddings_built=${count}`,
+    `distinct_records=${distinctRecords}`,
     `skipped_images=${skipped.length}`,
     `unmatched_metadata_rows=${unmatchedMetadata.length}`,
     "",
@@ -469,7 +362,7 @@ async function main() {
     console.log(`Wrote ${path}`);
   }
   console.log(
-    `Summary: images_found=${imageRows.length}, embeddings_built=${count}, skipped_images=${skipped.length}`,
+    `Summary: images_found=${imageRows.length}, embeddings_built=${count}, distinct_records=${distinctRecords}, skipped_images=${skipped.length}`,
   );
 }
 
