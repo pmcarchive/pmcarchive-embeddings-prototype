@@ -141,6 +141,12 @@ function textSearchAvailable() {
   return Boolean(manifest?.text_search?.available);
 }
 
+function yieldToPaint() {
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => setTimeout(resolve, 0));
+  });
+}
+
 function setStatus(message, tone = "secondary") {
   statusBox.textContent = message;
   statusBox.className = `alert alert-${tone} mt-3 mb-0 py-2`;
@@ -487,6 +493,14 @@ function renderResults(matches, elapsedMs, badgeLabel = "match") {
     img.loading = "lazy";
     img.className = "card-img-top object-fit-contain bg-body-tertiary";
     img.style.height = "140px";
+    img.addEventListener("error", () => {
+      const placeholder = document.createElement("div");
+      placeholder.className =
+        "card-img-top bg-body-tertiary d-flex align-items-center justify-content-center text-body-secondary small";
+      placeholder.style.height = "140px";
+      placeholder.textContent = "Preview unavailable";
+      img.replaceWith(placeholder);
+    });
 
     const body = document.createElement("div");
     body.className = "card-body p-2";
@@ -550,7 +564,8 @@ async function runImageSearch() {
   }
 
   searchButton.disabled = true;
-  setStatus("Computing query embedding ...", "info");
+  setStatus("Analyzing image ...", "info");
+  await yieldToPaint();
   const start = performance.now();
 
   try {
@@ -577,7 +592,8 @@ async function runTextSearch() {
   }
 
   textSearchButton.disabled = true;
-  setStatus("Computing text embedding ...", "info");
+  setStatus("Analyzing description ...", "info");
+  await yieldToPaint();
   const start = performance.now();
 
   try {

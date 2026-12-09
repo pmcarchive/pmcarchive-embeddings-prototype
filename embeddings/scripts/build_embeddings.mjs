@@ -36,6 +36,7 @@ import {
   loadConfig,
   loadMetadata,
   resolveObjectFiles,
+  readImageSafe,
 } from "./lib/object_loader.mjs";
 
 const CARD_FIELDS = ["title"];
@@ -241,7 +242,7 @@ async function main() {
     done += 1;
     const { objectid, filename, objectPath } = imageRow;
     try {
-      const image = await transformers.RawImage.read(objectPath);
+      const image = await readImageSafe(transformers, objectPath);
       const vector = await embedImage(embedder, image, config.preprocessing);
       objectids.push(objectid);
       filenames.push(filename);

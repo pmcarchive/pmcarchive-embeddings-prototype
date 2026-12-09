@@ -7,6 +7,7 @@
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -494,4 +495,30 @@ export async function resolveObjectFiles(imageRows, options = {}) {
       failed: failed.length,
     },
   };
+}
+
+let cachedSharp = null;
+
+/**
+ * Read an image file into a Transformers.js RawImage with EXIF orientation
+ * applied. Falls back to decoding RGBA via sharp (resolved from
+ * @huggingface/transformers) when RawImage.read() fails on 2-channel
+ * grayscale+alpha (LA) PNGs, matching browser Canvas RGBA decoding.
+ */
+export async function readImageSafe(transformers, filePath) {
+  try {
+    return await transformers.RawImage.read(filePath);
+  } catch (error) {
+    if (!cachedSharp) {
+      const tfRequire = createRequire(import.meta.resolve("@huggingface/transformers"));
+      cachedSharp = tfRequire("sharp");
+    }
+    const { data, info } = await cachedSharp(filePath)
+      .rotate()
+      .toColorspace("srgb")
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    return new transformers.RawImage(new Uint8ClampedArray(data), info.width, info.height, info.channels);
+  }
 }

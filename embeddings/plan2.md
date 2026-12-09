@@ -132,9 +132,9 @@ Reviewing the current prototype (`embeddings/scripts/build_embeddings.mjs`, `ass
   - **Text-to-image evaluation**:
     - Update `embeddings/scripts/text_search_smoke.mjs` with Print Marks queries drawn from `visual_description` / `subject` fields (e.g., `"sunburst"`, `"shell"`, `"triangle"`, `"octopus"`, `"pinecone"`, `"wolf"`, `"anchor"`).
     - Test text retrieval quality under the winning visual preprocessing profile (remembering that `binary`/`edge` profiles shift image embeddings away from CLIP's natural text space).
-- **Decision Gate (completed — recommendations ready for confirmation before Phases 4–6)**:
+- **Decision Gate (confirmed 2026-12-08 — `siglip` + `lineart` + `text_search: true`)**:
   - See `embeddings/evaluation.md` for full tables, per-query ranks, and failure analysis.
-  - **1. Recommended production default (`embeddings/config-embeddings.yml`)**: `model: siglip` (`Xenova/siglip-base-patch16-224`, ~100 MB vision / ~111 MB optional text) + `preprocessing: lineart` + `text_search: true`.
+  - **1. Confirmed production default (`embeddings/config-embeddings.yml`)**: `model: siglip` (`Xenova/siglip-base-patch16-224`, ~100 MB vision / ~111 MB optional text) + `preprocessing: lineart` + `text_search: true`.
     - Reverse image search: **39% Top-1 / 50% Top-5 / 61% Top-12 / 0.457 MRR** cropped (up from current `clip/standard` `0.317` MRR, **+44%**), and the only viable model matching clean graphic → blind emboss (`TestG.png → 10218` at #3).
     - Text-to-image search: **70% Top-1 / 100% Top-5 / 100% Top-12 / 0.833 MRR** across 10 Print Marks description queries (even finding `"baseball cap"` #1 on faint white-on-white blind emboss `10219` and `"anchor"` #3 on `10222`), with zero degradation under `lineart`.
     - *Lighter alternatives documented for managers*: `clip-b16` (~88 MB vision / ~65 MB text; `standard` 0.446 MRR, `adaptive` 67% Top-12) and `dinov2` (~24 MB vision, no text; `adaptive` 0.404 MRR).
@@ -145,6 +145,8 @@ Reviewing the current prototype (`embeddings/scripts/build_embeddings.mjs`, `ass
 ---
 
 ## Phase 4: Core Pipeline & Performance Optimizations
+
+- status: completed (2026-12-08)
 
 **Goal**: Implement the winning model/preprocessing changes from Phase 3 and eliminate browser memory/speed bottlenecks on large user photos.
 

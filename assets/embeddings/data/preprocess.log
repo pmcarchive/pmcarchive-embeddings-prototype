@@ -1,6 +1,6 @@
-generated_at=2026-12-08T23:29:59Z
-model=clip (Xenova/clip-vit-base-patch32)
-preprocessing=standard
+generated_at=2026-12-09T06:19:49Z
+model=siglip (Xenova/siglip-base-patch16-224)
+preprocessing=lineart
 images_found=212
 remote_images_cached=212
 remote_images_downloaded=0

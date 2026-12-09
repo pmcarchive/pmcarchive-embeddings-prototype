@@ -23,14 +23,14 @@
       "additionalProperties": false,
       "required": ["key", "hf_id", "dim", "dtype", "embedding_source"],
       "properties": {
-        "key": { "enum": ["dinov2", "clip", "mobilenet"] },
+        "key": { "enum": ["dinov2", "clip", "clip-b16", "siglip", "mobilenet"] },
         "hf_id": { "type": "string", "minLength": 1 },
         "dim": { "type": "integer", "minimum": 1 },
         "dtype": { "type": "string", "minLength": 1 },
-        "embedding_source": { "enum": ["cls_token", "image_embeds"] }
+        "embedding_source": { "enum": ["cls_token", "image_embeds", "siglip_pooler"] }
       }
     },
-    "preprocessing": { "enum": ["standard", "lineart", "binary"] },
+    "preprocessing": { "enum": ["standard", "lineart", "binary", "adaptive"] },
     "embeddings": {
       "type": "object",
       "additionalProperties": false,

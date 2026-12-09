@@ -13,8 +13,8 @@
       "additionalProperties": false,
       "required": ["model", "preprocessing"],
       "properties": {
-        "model": { "enum": ["dinov2", "clip", "mobilenet"] },
-        "preprocessing": { "enum": ["standard", "lineart", "binary"] }
+        "model": { "enum": ["dinov2", "clip", "clip-b16", "siglip", "mobilenet"] },
+        "preprocessing": { "enum": ["standard", "lineart", "binary", "adaptive"] }
       }
     },
     "source": {

@@ -22,7 +22,6 @@
  */
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { join } from "node:path";
 
 import * as transformers from "@huggingface/transformers";
@@ -40,6 +39,7 @@ import {
   loadConfig,
   loadMetadata,
   resolveObjectFiles,
+  readImageSafe,
 } from "./lib/object_loader.mjs";
 
 const MAX_PREPROCESS_DIM = 512;
@@ -417,12 +417,12 @@ function profileAdaptive(rawImage) {
 }
 
 const EVAL_PROFILES = {
-  standard: (img) => applyProfile(downscaleMax(img), "standard"),
-  lineart: (img) => applyProfile(downscaleMax(img), "lineart"),
-  binary: (img) => applyProfile(downscaleMax(img), "binary"),
+  standard: (img) => applyProfile(img, "standard"),
+  lineart: (img) => applyProfile(img, "lineart"),
+  binary: (img) => applyProfile(img, "binary"),
   binary_nopad: profileBinaryNoPad,
   edge: profileEdge,
-  adaptive: profileAdaptive,
+  adaptive: (img) => applyProfile(img, "adaptive"),
 };
 
 // --- crop & rotate helpers --------------------------------------------------
@@ -584,26 +584,6 @@ async function loadTestQueries(testDir) {
   const rawQueries = [];
   const croppedQueries = [];
 
-  async function readImageSafe(filePath) {
-    try {
-      return await transformers.RawImage.read(filePath);
-    } catch (error) {
-      // Transformers.js RawImage.read in Node fails on 2-channel grayscale+alpha
-      // PNGs (e.g. TestF.png, mode LA) when converting channels. Decode to RGBA via
-      // sharp (resolved from @huggingface/transformers' own dependency tree) so it
-      // matches browser Canvas RGBA output.
-      const tfRequire = createRequire(import.meta.resolve("@huggingface/transformers"));
-      const sharp = tfRequire("sharp");
-      const { data, info } = await sharp(filePath)
-        .rotate()
-        .toColorspace("srgb")
-        .ensureAlpha()
-        .raw()
-        .toBuffer({ resolveWithObject: true });
-      return new transformers.RawImage(new Uint8ClampedArray(data), info.width, info.height, info.channels);
-    }
-  }
-
   for (const row of rows) {
     const filename = row.filename.trim();
     const targets = row.objectid
@@ -619,7 +599,7 @@ async function loadTestQueries(testDir) {
     }
 
     if (!rawImagesByFile.has(filename)) {
-      rawImagesByFile.set(filename, await readImageSafe(fullPath));
+      rawImagesByFile.set(filename, await readImageSafe(transformers, fullPath));
     }
     const rawImg = rawImagesByFile.get(filename);
     const hasCrops = cropsByFile.has(filename);
@@ -767,7 +747,7 @@ async function main() {
   console.log(`Loading ${resolvedRows.length} collection images (${distinctRecords} distinct records) ...`);
   const collectionImages = [];
   for (const entry of resolvedRows) {
-    collectionImages.push(await transformers.RawImage.read(entry.objectPath));
+    collectionImages.push(await readImageSafe(transformers, entry.objectPath));
   }
 
   let testSets = null;
