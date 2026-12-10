@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "generated_at": "2026-12-09T06:43:40Z",
+  "generated_at": "2026-12-10T22:56:24Z",
   "config": {
     "model": "siglip",
     "preprocessing": "lineart"
   },
   "source": {
-    "objects_dir": "/home/workdog/Documents/github/pmcarchive/pmcarchive-embeddings-prototype/objects",
-    "objects_cache_dir": "/home/workdog/Documents/github/pmcarchive/pmcarchive-embeddings-prototype/embeddings/scripts/.cache/images",
-    "metadata_csv": "/home/workdog/Documents/github/pmcarchive/pmcarchive-embeddings-prototype/_data/cb-pmcarchive.csv"
+    "objects_dir": "/Users/ewilliamson/Documents/github/pmcarchive/pmcarchive-embeddings-prototype/objects",
+    "objects_cache_dir": "/Users/ewilliamson/Documents/github/pmcarchive/pmcarchive-embeddings-prototype/embeddings/scripts/.cache/images",
+    "metadata_csv": "/Users/ewilliamson/Documents/github/pmcarchive/pmcarchive-embeddings-prototype/_data/cb-pmcarchive.csv"
   },
   "counts": {
     "images_found": 212,

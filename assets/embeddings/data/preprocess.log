@@ -1,9 +1,9 @@
-generated_at=2026-12-09T06:43:40Z
+generated_at=2026-12-10T22:56:24Z
 model=siglip (Xenova/siglip-base-patch16-224)
 preprocessing=lineart
 images_found=212
-remote_images_cached=212
-remote_images_downloaded=0
+remote_images_cached=0
+remote_images_downloaded=212
 remote_images_failed=0
 metadata_rows=219
 non_image_rows_filtered=7
