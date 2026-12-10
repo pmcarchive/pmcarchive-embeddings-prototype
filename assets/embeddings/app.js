@@ -80,7 +80,6 @@ const resultsGrid = document.getElementById("rl-results");
 const showMoreWrap = document.getElementById("rl-show-more-wrap");
 const showMoreButton = document.getElementById("rl-show-more");
 const notFoundNote = document.getElementById("rl-not-found-note");
-const switchToTextLink = document.getElementById("rl-switch-to-text-link");
 
 let manifest = null;
 let modelSpec = null;
@@ -587,9 +586,7 @@ function renderResults(matches, elapsedMs, badgeLabel = "match") {
   }
 
   notFoundNote.hidden = matches.length === 0;
-  if (switchToTextLink) {
-    switchToTextLink.hidden = !textSearchAvailable() || currentMode === "text";
-  }
+
 }
 
 function clearResults(metaMessage = "Waiting for your search.") {
@@ -923,16 +920,6 @@ async function init() {
     resetCropButton.addEventListener("click", () => cropEditor.resetCrop());
     searchButton.addEventListener("click", runImageSearch);
     showMoreButton.addEventListener("click", handleShowMore);
-
-    if (switchToTextLink) {
-      switchToTextLink.addEventListener("click", (event) => {
-        event.preventDefault();
-        if (textSearchAvailable()) {
-          setMode("text");
-          searchUi.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
-    }
 
     textSearchButton.addEventListener("click", runTextSearch);
     textInput.addEventListener("keydown", (event) => {
