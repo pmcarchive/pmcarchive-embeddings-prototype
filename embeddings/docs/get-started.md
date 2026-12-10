@@ -6,6 +6,7 @@
 - **Node.js 18+** (runs the embedding pipeline and native remote image fetching; install the LTS release from <https://nodejs.org/>)
 
 JavaScript dependencies are installed automatically via `pnpm` (preferred when `pnpm-lock.yaml` is present) or `npm`.
+If you do not have a Node version installed, it is often easiest to install via [pnpm](https://pnpm.io). Install pnpm, then use it to install a Node version like `pnpm runtime set node lts -g`.
 
 ---
 
