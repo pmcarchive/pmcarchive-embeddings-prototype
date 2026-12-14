@@ -4,7 +4,7 @@ gathering some notes, but this is not up to date.
 
 ### configuration contract
 
-- `embeddings/config-embeddings.yml` controls model, preprocessing, `objects_dir`, output directory, and top-k.
+- `embeddings/config-embeddings.yml` controls model, preprocessing, output directory, and top-k.
 - `_config.yml` controls which metadata CSV is active via `metadata: <name>`.
 - build reads metadata from `_data/<metadata>.csv` (derived from `_config.yml`).
 
@@ -16,7 +16,7 @@ The active metadata CSV must include these columns:
 - `display_template`
 - `object_location`
 
-Only rows where `display_template == image` are embedded. Image files are read from `object_location`.
+Only rows where `display_template == image` are embedded. `object_location` must be a full `http(s)://` URL or a project-root path such as `/objects/example.jpg`; the leading slash is removed when resolving local files from the repository root.
 
 ### page/app wiring
 

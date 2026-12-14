@@ -94,8 +94,8 @@ export function loadConfig() {
   }
 
   const topK = Number(embeddingConfig.top_k ?? 12);
-  if (!Number.isFinite(topK) || topK < 1) {
-    fail(`${EMBEDDINGS_CONFIG_FILE} top_k must be a positive number`);
+  if (!Number.isInteger(topK) || topK < 1) {
+    fail(`${EMBEDDINGS_CONFIG_FILE} top_k must be a positive integer`);
   }
 
   const fetchConcurrency = Number(embeddingConfig.fetch_concurrency ?? DEFAULT_FETCH_CONCURRENCY);
@@ -106,7 +106,6 @@ export function loadConfig() {
   return {
     modelKey,
     preprocessing,
-    objectsDir: resolveFromRepo(embeddingConfig.objects_dir ?? "objects"),
     objectsCacheDir: resolveFromRepo(embeddingConfig.objects_cache_dir ?? DEFAULT_CACHE_DIR),
     metadataCsv: resolveFromRepo(join("_data", `${metadataKey}.csv`)),
     filenameField: embeddingConfig.filename_field ?? "filename",
@@ -143,7 +142,8 @@ export function cachePathForUrl(cacheDir, urlString, fallbackExt = "") {
  *  - Only rows with a non-empty object_location are processed; an "image" row
  *    without object_location is logged in skippedRows rather than aborting.
  *  - objectid is unique across all rows and is the canonical record key.
- *  - Both local repo paths and external http(s):// URLs are supported.
+ *  - Local object_location values are project-root paths (typically
+ *    /objects/...), and external http(s):// URLs are supported.
  */
 export function loadMetadata(csvPath, filenameField, cacheDir) {
   if (!existsSync(csvPath)) {
@@ -258,10 +258,18 @@ export function loadMetadata(csvPath, filenameField, cacheDir) {
       continue;
     }
 
+    if (!objectLocation.startsWith("/")) {
+      skippedRows.push({
+        filename: objectid,
+        reason: `local object_location must be a project-root path starting with "/": ${objectLocation}`,
+      });
+      continue;
+    }
+
     const objectRelative = objectLocation.replace(/^\/+/, "");
     const objectPath = resolveFromRepo(objectRelative);
     if (!existsSync(objectPath)) {
-      skippedRows.push({ filename: objectid, reason: `missing object file: ${objectRelative}` });
+      skippedRows.push({ filename: objectid, reason: `missing object file: ${objectRelative} (checked ${objectPath})` });
       continue;
     }
 

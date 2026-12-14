@@ -259,6 +259,9 @@ async function main() {
   }
 
   const count = objectids.length;
+  if (count === 0) {
+    fail("no image embeddings could be produced; check the skipped-image warnings and input files");
+  }
   const distinctRecords = new Set(indexItems.map((item) => item.parentid || item.objectid)).size;
   const blob = new Int8Array(count * spec.dim);
   quantizedRows.forEach((row, i) => blob.set(row, i * spec.dim));
@@ -299,7 +302,6 @@ async function main() {
     generated_at: generatedAt,
     config: { model: spec.key, preprocessing: config.preprocessing },
     source: {
-      objects_dir: config.objectsDir,
       objects_cache_dir: config.objectsCacheDir,
       metadata_csv: config.metadataCsv,
     },

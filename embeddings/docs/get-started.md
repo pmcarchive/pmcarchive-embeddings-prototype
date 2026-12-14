@@ -14,7 +14,7 @@ If you do not have a Node version installed, it is often easiest to install via 
 
 1. Review `embeddings/config-embeddings.yml` and pick a `model` and `preprocessing` profile for your collection (PMC Archive defaults to `model: siglip`, `preprocessing: lineart`, `text_search: true`; see [docs/models-and-tuning.md](docs/models-and-tuning.md) for trade-offs).
 
-2. Confirm `_config.yml` points to your active metadata CSV (`metadata: <name>`, without `.csv`) and that the CSV includes unique `objectid` values plus `display_template` and `object_location` (local paths or full `http(s)://` URLs). Only rows with `display_template == image` and non-empty `object_location` are embedded.
+2. Confirm `_config.yml` points to your active metadata CSV (`metadata: <name>`, without `.csv`) and that the CSV includes unique `objectid` values plus `display_template` and `object_location`. Image locations must follow the normal CB conventions with full `http(s)://` URLs or local project paths such as `/objects/example.jpg`. Only rows with `display_template == image` and non-empty `object_location` are embedded.
 
 3. Install JavaScript dependencies (one-time):
 
@@ -50,7 +50,6 @@ Visit <http://localhost:4000/pmcarchive-embeddings-prototype/embeddings.html> (o
 |---|---|---|
 | `model` | `siglip`, `clip-b16`, `clip`, `dinov2`, `mobilenet` | Vision/text model to use; see [docs/models-and-tuning.md](docs/models-and-tuning.md) |
 | `preprocessing` | `standard`, `lineart`, `adaptive`, `binary` | Applied identically at build time and in the browser (oversized photos capped at 512 px) |
-| `objects_dir` | path | Local collection images directory (used when `object_location` has local paths) |
 | `objects_cache_dir` | path | Gitignored cache for remote `http(s)://` `object_location` downloads (default `embeddings/scripts/.cache/images`) |
 | `filename_field` | CSV column name | Informational filename column (defaults to `filename`; `objectid` is the primary key) |
 | `output_dir` | path | Output folder for browser artifacts (`assets/embeddings/data`) |

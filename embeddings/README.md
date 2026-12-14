@@ -49,7 +49,7 @@ Both the desktop pipeline and the browser run the same libraries ([Transformers.
 Switching models or preprocessing requires only editing "embeddings/config-embeddings.yml" and running `rake build_embeddings`--no page or JavaScript edits are needed as the build process writes its configuration into "assets/embeddings/data/manifest.json" which is used by the visual search page.
 
 The `rake build_embeddings` task reads your currently active metadata CSV from "_config.yml", and processes all rows that have "display_template" `image` and a "object_location" value.
-The image files can be local or full URLs--remote images are downloaded to "embeddings/scripts/.cache/images/" for processing.
+Following the normal CollectionBuilder "object_location" conventions, the image files can be local project paths such as `/objects/example.jpg` or full `http(s)://` URLs--remote images are downloaded to "embeddings/scripts/.cache/images/" for processing.
 
 ## Model and Preprocessing options
 

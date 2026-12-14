@@ -36,8 +36,8 @@ model: siglip
 #              `clip-b16`) and destroys continuous-tone photographs.
 preprocessing: lineart
 
-# Collection inputs.
-objects_dir: objects
+# Collection inputs. Local object_location values are project-root paths
+# (for example, /objects/image.jpg); remote URLs are downloaded to this cache.
 # Local cache directory for remote http(s):// object_location images (gitignored).
 objects_cache_dir: embeddings/scripts/.cache/images
 # Metadata CSV path is derived automatically from _config.yml "metadata"

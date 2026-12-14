@@ -731,7 +731,11 @@ async function evaluateQuerySet(embedder, profileFn, queries, blob, recordIds, u
 async function main() {
   const args = parseArgs();
   const config = loadConfig();
-  const { imageRows } = loadMetadata(config.metadataCsv, config.filenameField, config.objectsCacheDir);
+  const { imageRows } = loadMetadata(
+    config.metadataCsv,
+    config.filenameField,
+    config.objectsCacheDir,
+  );
   const { resolvedRows, failed } = await resolveObjectFiles(imageRows, {
     cacheDir: config.objectsCacheDir,
     concurrency: config.fetchConcurrency,

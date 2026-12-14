@@ -20,9 +20,8 @@
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["objects_dir", "metadata_csv"],
+      "required": ["objects_cache_dir", "metadata_csv"],
       "properties": {
-        "objects_dir": { "type": "string", "minLength": 1 },
         "objects_cache_dir": { "type": "string", "minLength": 1 },
         "metadata_csv": { "type": "string", "minLength": 1 }
       }

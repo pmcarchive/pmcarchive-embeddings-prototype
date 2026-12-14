@@ -37,7 +37,7 @@
       "required": ["file", "count", "dtype", "scale", "normalized"],
       "properties": {
         "file": { "type": "string", "minLength": 1 },
-        "count": { "type": "integer", "minimum": 0 },
+        "count": { "type": "integer", "minimum": 1 },
         "dtype": { "const": "int8" },
         "scale": { "const": 127 },
         "normalized": { "const": "l2" }
