@@ -79,6 +79,12 @@ rake clean_data               # remove generated artifacts in assets/embeddings/
 rake clean_cache              # remove cached downloaded remote images
 ```
 
+To build the embeddings using GitHub Actions, use the file "docs/cb-embeddings-build.yml".
+This Action checks for changes to the active metadata CSV, embedding configuration or build code, and local image files referenced by image records and only rebuilds embeddings when one of those inputs changes. 
+Manually triggering the workflow always rebuilds them. 
+Updated data artifacts are committed to the branch and included in that run's site deployment.
+To use the Action, copy the contents of the file "docs/cb-embeddings-build.yml" into ".github/workflows/" folder--this will require permissions so is easiest complete directly on the GitHub web interface of your repository.
+
 ------
 
 ## Troubleshooting
