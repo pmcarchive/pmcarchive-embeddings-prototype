@@ -1,3 +1,7 @@
+# image-embeddings-search GitHub Action
+# this action file extends the default Jekyll build action
+# adding a check to rebuild the search embeddings if necessary as part of the build process
+#
 # This workflow uses actions that are not certified by GitHub.
 # They are provided by a third-party and are governed by
 # separate terms of service, privacy policy, and support
@@ -36,7 +40,7 @@ jobs:
       id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Ruby
         # https://github.com/ruby/setup-ruby#versioning
         uses: ruby/setup-ruby@v1
@@ -47,18 +51,13 @@ jobs:
       - name: Check whether embeddings need rebuilding
         id: embeddings-check
         run: bundle exec rake check_embeddings
-      - name: Set up pnpm
+      - name: Set up pnpm with node
         if: steps.embeddings-check.outputs.should_build == 'true'
-        uses: pnpm/action-setup@v4
+        # https://github.com/pnpm/setup
+        uses: pnpm/setup@v3
         with:
-          version: 9
-      - name: Set up Node.js
-        if: steps.embeddings-check.outputs.should_build == 'true'
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: pnpm
-          cache-dependency-path: embeddings/scripts/pnpm-lock.yaml
+          version: 11
+          runtime: node@24
       - name: Install embedding dependencies
         if: steps.embeddings-check.outputs.should_build == 'true'
         run: bundle exec rake setup_embeddings
@@ -91,7 +90,7 @@ jobs:
           fi
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
@@ -99,7 +98,7 @@ jobs:
           JEKYLL_ENV: production
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
 
   # Deployment job
   deploy:
