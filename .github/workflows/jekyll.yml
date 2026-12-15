@@ -14,7 +14,7 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+# Default permissions for deploying; the build job adds write access for generated artifacts.
 permissions:
   contents: read
   pages: write
@@ -30,6 +30,10 @@ jobs:
   # Build job
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,6 +44,51 @@ jobs:
           ruby-version: '4.0' # Not needed with a .ruby-version file
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
           cache-version: 1 # Increment this number if you need to re-download cached gems
+      - name: Check whether embeddings need rebuilding
+        id: embeddings-check
+        run: bundle exec rake check_embeddings
+      - name: Set up pnpm
+        if: steps.embeddings-check.outputs.should_build == 'true'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - name: Set up Node.js
+        if: steps.embeddings-check.outputs.should_build == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: pnpm
+          cache-dependency-path: embeddings/scripts/pnpm-lock.yaml
+      - name: Install embedding dependencies
+        if: steps.embeddings-check.outputs.should_build == 'true'
+        run: bundle exec rake setup_embeddings
+      - name: Build embeddings
+        if: steps.embeddings-check.outputs.should_build == 'true'
+        run: bundle exec rake build_embeddings
+      - name: Record successful embedding build
+        if: steps.embeddings-check.outputs.should_build == 'true'
+        run: bundle exec rake record_embeddings_build
+      - name: Commit updated embedding artifacts
+        if: steps.embeddings-check.outputs.should_build == 'true'
+        env:
+          OUTPUT_DIR: ${{ steps.embeddings-check.outputs.output_dir }}
+        run: |
+          git --literal-pathspecs add -- "$OUTPUT_DIR/manifest.json" \
+            "$OUTPUT_DIR/embeddings.bin" \
+            "$OUTPUT_DIR/index.json" \
+            "$OUTPUT_DIR/build-info.json" \
+            "$OUTPUT_DIR/preprocess.log" \
+            "$OUTPUT_DIR/build-fingerprint.json"
+
+          if git diff --cached --quiet; then
+            echo "Embedding artifacts are unchanged; nothing to commit."
+          else
+            # The same run continues through the site build and deployment.
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update image embedding artifacts"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
