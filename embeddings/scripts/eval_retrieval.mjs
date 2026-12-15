@@ -14,7 +14,7 @@
  *   --mode both     run both real-query and synthetic evaluations
  *
  * Usage:
- *   node eval_retrieval.mjs
+ *   node eval_retrieval.mjs  # default: clip, dinov2, mobilenet, siglip × standard, lineart, binary, adaptive
  *   node eval_retrieval.mjs --models clip,clip-b16,dinov2,dinov2-mean,dinov2-base,siglip,mobilenet \
  *                           --profiles standard,lineart,binary,binary_nopad,edge,adaptive
  *   node eval_retrieval.mjs --models clip,clip-b16 --profiles standard,lineart --rotations --verbose
@@ -124,8 +124,8 @@ const CLEAN_GRAPHICS = new Set(["TestF.png", "TestG.png", "TestJ.png"]);
 function parseArgs() {
   const args = {
     mode: "test",
-    models: ["clip", "dinov2", "mobilenet"],
-    profiles: ["standard", "lineart", "binary"],
+    models: ["siglip", "clip", "dinov2", "mobilenet"],
+    profiles: ["standard", "lineart", "binary", "adaptive"],
     sample: 65,
     rotations: false,
     verbose: false,

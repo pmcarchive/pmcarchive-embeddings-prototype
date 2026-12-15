@@ -64,11 +64,14 @@ Whenever you add significant new material or new realistic test photos:
 
 ```sh
 cd embeddings/scripts
+node eval_retrieval.mjs                                              # defaults: 4 models × 4 profiles, including siglip/lineart
 node eval_retrieval.mjs --models siglip,clip-b16,dinov2 --profiles lineart,standard,adaptive
 node eval_retrieval.mjs --models siglip --profiles lineart --verbose   # per-query ranks
 node eval_retrieval.mjs --mode both --models siglip --profiles lineart # include synthetic perturbations
 node text_search_smoke.mjs "sunburst" "baseball cap" "anchor"          # preview text search on current build
 ```
+
+The no-argument run now includes the configured PMC Archive model/profile (`siglip`/`lineart`) and the `adaptive` profile, alongside the existing baselines. It evaluates 16 combinations; pass `--models` and `--profiles` to shorten a run when comparing only selected options.
 
 ---
 

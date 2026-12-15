@@ -99,9 +99,12 @@ Run the evaluation harness against labeled real test queries (`objects/test/test
 
 ```sh
 cd embeddings/scripts
+node eval_retrieval.mjs
 node eval_retrieval.mjs --models siglip,clip-b16,dinov2 --profiles lineart,standard,adaptive
 node eval_retrieval.mjs --models siglip --profiles lineart --verbose
 node eval_retrieval.mjs --mode perturb --models siglip,clip-b16 --profiles lineart,standard
 ```
+
+The no-argument run covers 16 model/profile combinations, including the configured `siglip`/`lineart` setup and `adaptive` preprocessing. Use `--models` and `--profiles` to reduce runtime when you only need selected comparisons.
 
 See [docs/evaluation.md](docs/evaluation.md) for the full PMC Archive benchmark tables and [docs/models-and-tuning.md](docs/models-and-tuning.md) for guidance on tuning settings for different collections.
