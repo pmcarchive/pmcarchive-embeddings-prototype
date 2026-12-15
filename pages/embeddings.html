@@ -79,14 +79,19 @@ permalink: /embeddings.html
     <div id="rl-search-ui" class="card mb-4" hidden>
         <div class="card-body">
 
-            <ul class="nav nav-pills mb-3" id="rl-mode-nav" hidden>
-                <li class="nav-item">
-                    <button id="rl-mode-image" class="nav-link active" type="button">Search by image</button>
-                </li>
-                <li class="nav-item">
-                    <button id="rl-mode-text" class="nav-link" type="button" hidden>Search by description</button>
-                </li>
-            </ul>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <ul class="nav nav-pills" id="rl-mode-nav" hidden>
+                    <li class="nav-item">
+                        <button id="rl-mode-image" class="nav-link active" type="button">Search by image</button>
+                    </li>
+                    <li class="nav-item">
+                        <button id="rl-mode-text" class="nav-link" type="button" hidden>Search by description</button>
+                    </li>
+                </ul>
+                <button class="btn btn-outline-secondary ms-auto" type="button" data-bs-toggle="modal" data-bs-target="#rl-tips-modal">
+                    Search tips
+                </button>
+            </div>
 
             <div id="rl-image-panel">
                 <div id="rl-image-enable" class="alert alert-light border" hidden>
@@ -199,15 +204,14 @@ permalink: /embeddings.html
         </div>
     </div>
 
-    <div class="accordion mb-4" id="rl-tips-accordion">
-        <div class="accordion-item">
-            <h3 class="accordion-header">
-                <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#rl-tips-body" aria-expanded="false" aria-controls="rl-tips-body">
-                    Tips for better visual search results
-                </button>
-            </h3>
-            <div id="rl-tips-body" class="accordion-collapse collapse" data-bs-parent="#rl-tips-accordion">
-                <div class="accordion-body small">
+    <div class="modal fade" id="rl-tips-modal" tabindex="-1" aria-labelledby="rl-tips-title" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="rl-tips-title">Tips for better visual search results</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body small">
                     <div class="row g-3">
                         <div class="col-md-6">
                             <ul class="mb-0 ps-3">
