@@ -80,10 +80,11 @@ rake clean_cache              # remove cached downloaded remote images
 ```
 
 To build the embeddings using GitHub Actions, use the file "docs/cb-embeddings-build.yml".
-This Action checks for changes to the active metadata CSV, embedding configuration or build code, and local image files referenced by image records and only rebuilds embeddings when one of those inputs changes. 
-Manually triggering the workflow always rebuilds them. 
-Updated data artifacts are committed to the branch and included in that run's site deployment.
-To use the Action, copy the contents of the file "docs/cb-embeddings-build.yml" into ".github/workflows/" folder--this will require permissions so is easiest complete directly on the GitHub web interface of your repository.
+Copy it into the ".github/workflows/" folder (creating workflows requires the appropriate repository permissions). The example replaces the normal Pages deployment workflow; avoid enabling both for the same branch.
+
+On each push to `main`, `rake check_embeddings` compares the active metadata CSV, embedding configuration and build code, referenced local image files, and generated artifacts against the fingerprint recorded after the last successful workflow embedding build. Missing or changed artifacts also trigger a rebuild. The first run rebuilds because there is no fingerprint yet. This comparison works across multiple pushes and retries after a failed or skipped build; it does not depend on the previous push's commit.
+
+Manually triggering the workflow always rebuilds, including when a remote image changes at the same URL (which the fingerprint cannot detect). The runner needs access to all remote and local source images. A build may succeed while skipping individual images; inspect `build-info.json` and manually rerun after fixing any failures. Updated artifacts and their `build-fingerprint.json` are committed to the branch and used for that run's deployment. Repository Actions settings and branch protection must allow the workflow to push; if the branch advances during the build, the push can fail and a later run will retry.
 
 ------
 

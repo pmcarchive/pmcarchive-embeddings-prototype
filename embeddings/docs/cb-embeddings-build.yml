@@ -37,8 +37,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - name: Setup Ruby
         # https://github.com/ruby/setup-ruby#versioning
         uses: ruby/setup-ruby@v1
@@ -48,67 +46,7 @@ jobs:
           cache-version: 1 # Increment this number if you need to re-download cached gems
       - name: Check whether embeddings need rebuilding
         id: embeddings-check
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          BEFORE_SHA: ${{ github.event.before }}
-          HEAD_SHA: ${{ github.sha }}
-        run: |
-          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            echo "should_build=true" >> "$GITHUB_OUTPUT"
-            echo "Manual run: rebuilding embeddings."
-            exit 0
-          fi
-
-          if [[ -z "$BEFORE_SHA" ]] || [[ "$BEFORE_SHA" =~ ^0+$ ]] || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
-            echo "should_build=true" >> "$GITHUB_OUTPUT"
-            echo "No usable base commit; rebuilding embeddings."
-            exit 0
-          fi
-
-          metadata_name="$(ruby -e 'require "yaml"; puts YAML.safe_load_file("_config.yml")["metadata"]')"
-          if [[ -z "$metadata_name" ]]; then
-            echo "::error::_config.yml does not define a metadata key."
-            exit 1
-          fi
-
-          input_paths=(
-            "_config.yml"
-            "_data/${metadata_name}.csv"
-            "embeddings/config-embeddings.yml"
-            "embeddings/scripts"
-            "assets/embeddings/embedding-core.mjs"
-            "rakelib/build_embeddings.rake"
-            "Rakefile"
-            "Gemfile"
-          )
-          changed_files="$(git diff --no-renames --name-only "$BEFORE_SHA" "$HEAD_SHA" -- "${input_paths[@]}")"
-          if [[ -n "$changed_files" ]]; then
-            echo "should_build=true" >> "$GITHUB_OUTPUT"
-            echo "Embedding inputs changed:"
-            printf '%s\n' "$changed_files"
-            exit 0
-          fi
-
-          changed_paths="$(git diff --no-renames --name-only "$BEFORE_SHA" "$HEAD_SHA")"
-          changed_local_images="$(ruby -rcsv -e '
-            metadata_path = ARGV.fetch(0)
-            changed_paths = STDIN.each_line.map(&:chomp).to_h { |path| [path, true] }
-            CSV.foreach(metadata_path, headers: true, encoding: "bom|utf-8") do |row|
-              next unless row["display_template"].to_s.strip.downcase == "image"
-              location = row["object_location"].to_s.strip
-              next unless location.start_with?("/")
-              path = location.sub(%r{\A/+}, "")
-              puts path if changed_paths.key?(path)
-            end
-          ' "_data/${metadata_name}.csv" <<< "$changed_paths")"
-          if [[ -n "$changed_local_images" ]]; then
-            echo "should_build=true" >> "$GITHUB_OUTPUT"
-            echo "Referenced local image files changed:"
-            printf '%s\n' "$changed_local_images"
-          else
-            echo "should_build=false" >> "$GITHUB_OUTPUT"
-            echo "No embedding inputs changed; using the committed artifacts."
-          fi
+        run: bundle exec rake check_embeddings
       - name: Set up pnpm
         if: steps.embeddings-check.outputs.should_build == 'true'
         uses: pnpm/action-setup@v4
@@ -127,14 +65,20 @@ jobs:
       - name: Build embeddings
         if: steps.embeddings-check.outputs.should_build == 'true'
         run: bundle exec rake build_embeddings
+      - name: Record successful embedding build
+        if: steps.embeddings-check.outputs.should_build == 'true'
+        run: bundle exec rake record_embeddings_build
       - name: Commit updated embedding artifacts
         if: steps.embeddings-check.outputs.should_build == 'true'
+        env:
+          OUTPUT_DIR: ${{ steps.embeddings-check.outputs.output_dir }}
         run: |
-          git add assets/embeddings/data/manifest.json \
-            assets/embeddings/data/embeddings.bin \
-            assets/embeddings/data/index.json \
-            assets/embeddings/data/build-info.json \
-            assets/embeddings/data/preprocess.log
+          git --literal-pathspecs add -- "$OUTPUT_DIR/manifest.json" \
+            "$OUTPUT_DIR/embeddings.bin" \
+            "$OUTPUT_DIR/index.json" \
+            "$OUTPUT_DIR/build-info.json" \
+            "$OUTPUT_DIR/preprocess.log" \
+            "$OUTPUT_DIR/build-fingerprint.json"
 
           if git diff --cached --quiet; then
             echo "Embedding artifacts are unchanged; nothing to commit."

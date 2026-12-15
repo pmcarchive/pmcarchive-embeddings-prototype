@@ -1,6 +1,7 @@
 require "fileutils"
 require "shellwords"
 require "yaml"
+require_relative "../embeddings/scripts/lib/build_fingerprint"
 
 PROJECT_ROOT = File.expand_path("..", __dir__)
 EMBEDDINGS_CONFIG = File.join(PROJECT_ROOT, "embeddings", "config-embeddings.yml")
@@ -125,6 +126,26 @@ task :build_embeddings do
   end
 
   puts "Embedding build complete."
+end
+
+
+desc "Check whether embedding inputs or generated artifacts have changed"
+task :check_embeddings do
+  fingerprint = EmbeddingsBuildFingerprint.new(PROJECT_ROOT)
+  rebuild = ENV["GITHUB_EVENT_NAME"] == "workflow_dispatch" || !fingerprint.current?
+  puts(rebuild ? "Embedding rebuild required." : "Embedding artifacts are up to date.")
+  if ENV["GITHUB_OUTPUT"]
+    File.open(ENV["GITHUB_OUTPUT"], "a") do |file|
+      file.puts "should_build=#{rebuild}"
+      file.puts "output_dir=#{fingerprint.output_dir}"
+    end
+  end
+end
+
+
+desc "Record inputs and artifacts after a successful embedding build"
+task :record_embeddings_build do
+  EmbeddingsBuildFingerprint.new(PROJECT_ROOT).record!
 end
 
 
