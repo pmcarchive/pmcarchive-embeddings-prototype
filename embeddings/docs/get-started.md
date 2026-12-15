@@ -64,7 +64,7 @@ The metadata CSV path is derived automatically from `_config.yml` (`_data/<metad
 
 `rake build_embeddings` writes to `assets/embeddings/data/`:
 
-- `manifest.json` — build config, `objectids` and `filenames` arrays, quantization params, score calibration, and backend self-check vectors
+- `manifest.json` — build config, `objectids` and `filenames` arrays, quantization params, score calibration (including pairs used/total), and backend self-check vectors
 - `embeddings.bin` — `count × dim` int8 L2-normalized vectors (scale 127), row-major
 - `index.json` — compact metadata records (`objectid`, optional `parentid`, `filename`, `title`, `image_path`, `thumb_path`, `item_url`)
 - `build-info.json` — counts, cache/source paths, and per-item skip reasons

@@ -38,9 +38,9 @@ import {
   resolveObjectFiles,
   readImageSafe,
 } from "./lib/object_loader.mjs";
+import { scoreCalibration } from "./lib/score_calibration.mjs";
 
 const CARD_FIELDS = ["title"];
-const CALIBRATION_FLOOR_PERCENTILE = 0.05;
 // Fixed probe string whose build-time embedding lets the browser verify its
 // text backend: re-embedding it in the browser must land near the stored
 // vector. The string itself is arbitrary — only build/browser agreement matters.
@@ -94,34 +94,6 @@ function indexRecord(imageRow) {
     }
   }
   return record;
-}
-
-/**
- * Floor for score display calibration: a low percentile of the collection's
- * pairwise cosine similarities, i.e. what "unrelated" looks like in this
- * embedding space. Computed on the quantized vectors the browser will score.
- */
-function scoreCalibration(quantizedRows, dim) {
-  const count = quantizedRows.length;
-  if (count < 2) {
-    return { floor: 0, ceiling: 1 };
-  }
-  const sims = [];
-  const rescale = 1 / (QUANT_SCALE * QUANT_SCALE);
-  for (let a = 0; a < count; a += 1) {
-    for (let b = a + 1; b < count; b += 1) {
-      let dot = 0;
-      const rowA = quantizedRows[a];
-      const rowB = quantizedRows[b];
-      for (let i = 0; i < dim; i += 1) {
-        dot += rowA[i] * rowB[i];
-      }
-      sims.push(dot * rescale);
-    }
-  }
-  sims.sort((a, b) => a - b);
-  const floor = sims[Math.floor(sims.length * CALIBRATION_FLOOR_PERCENTILE)];
-  return { floor: Number(floor.toFixed(6)), ceiling: 1 };
 }
 
 /**
@@ -345,6 +317,7 @@ async function main() {
     `non_image_rows_filtered=${nonImageRows}`,
     `embeddings_built=${count}`,
     `distinct_records=${distinctRecords}`,
+    `score_calibration_pairs=${manifest.score_calibration.pairs_used}/${manifest.score_calibration.pairs_total}`,
     `skipped_images=${skipped.length}`,
     `unmatched_metadata_rows=${unmatchedMetadata.length}`,
     "",
@@ -363,6 +336,11 @@ async function main() {
   for (const path of Object.values(paths)) {
     console.log(`Wrote ${path}`);
   }
+  const { pairs_used: calibrationPairsUsed, pairs_total: calibrationPairsTotal } = manifest.score_calibration;
+  console.log(
+    `Score calibration: ${calibrationPairsUsed}/${calibrationPairsTotal} image pairs` +
+      (calibrationPairsUsed < calibrationPairsTotal ? " (deterministic sample)" : " (exact)"),
+  );
   console.log(
     `Summary: images_found=${imageRows.length}, embeddings_built=${count}, distinct_records=${distinctRecords}, skipped_images=${skipped.length}`,
   );

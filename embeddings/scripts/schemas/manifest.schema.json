@@ -57,7 +57,9 @@
       "required": ["floor", "ceiling"],
       "properties": {
         "floor": { "type": "number", "minimum": -1, "maximum": 1 },
-        "ceiling": { "type": "number", "minimum": -1, "maximum": 1 }
+        "ceiling": { "type": "number", "minimum": -1, "maximum": 1 },
+        "pairs_used": { "type": "integer", "minimum": 0 },
+        "pairs_total": { "type": "integer", "minimum": 0 }
       }
     },
     "top_k": { "type": "integer", "minimum": 1 },
