@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-10T22:56:24Z",
+  "generated_at": "2026-12-15T22:20:52Z",
   "library": {
     "name": "@huggingface/transformers",
     "version": "3.7.6"
@@ -450,7 +450,9 @@
   ],
   "score_calibration": {
     "floor": 0.524211,
-    "ceiling": 1
+    "ceiling": 1,
+    "pairs_used": 22366,
+    "pairs_total": 22366
   },
   "top_k": 12,
   "self_check": {
