@@ -10,7 +10,7 @@ See [get-started.md](docs/get-started.md) for setup and commands. For in-depth b
 
 ## Image Embeddings
 
-Image embeddings are compact numeric vectors that represent visual content (shapes, textures, and structure) in a form a computer can compare efficiently. In this project, each collection image is passed through a vision model (CLIP, DINOv2, or MobileCLIP) to produce one fixed-length vector.
+Image embeddings are compact numeric vectors that represent visual content (shapes, textures, and structure) in a form a computer can compare efficiently. In this project, each collection image is passed through a registered vision model (SigLIP, CLIP, DINOv2, or MobileCLIP) to produce one fixed-length vector.
 
 Search works by embedding the uploaded query image the same way, then computing cosine similarity between that query vector and every precomputed collection vector. Higher similarity means closer visual match, so results can be ranked. 
 
