@@ -883,13 +883,12 @@ async function init() {
     const textMb = manifest.text_search?.approx_download_mb;
 
     let note =
-      `One-time download: Reverse image search downloads the ${spec.label} visual model ` +
+      `Download required: Reverse image search downloads the ${spec.label} visual model ` +
       `(~${spec.approx_download_mb} MB) and index for ${manifest.embeddings.count} mark images.`;
     if (textAvailable) {
       note +=
-        ` Description search downloads a separate language model (~${textMb} MB) — only the mode you choose is downloaded.`;
+        ` Description search downloads a separate language model (~${textMb} MB).`;
     }
-    note += ` Your browser caches these files for future visits.`;
     downloadNote.textContent = note;
 
     imageEnableNote.textContent =

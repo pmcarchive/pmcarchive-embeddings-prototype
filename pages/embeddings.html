@@ -56,14 +56,13 @@ permalink: /embeddings.html
         <div class="card-body">
             <h3 class="h5">How this visual search works</h3>
             <p>
-                Upload a photo, scan, or screenshot of a print mark or type a brief visual description (such as <em>sunburst</em>, <em>baseball cap</em>, or <em>octopus</em>) to rank the closest visual matches in the PMC Archive.
+                Upload a photo, scan, or screenshot of a print mark or type a brief visual description (such as <em>sunburst</em>, <em>baseball cap</em>, or <em>octopus</em>) to rank the closest visual matches in the PMC Archive using a Vision Transformer model.
             </p>
-            <p class="mb-2">
-                <strong>Browser-based:</strong> Everything runs locally in your web browser. Your image is never uploaded to a server and never leaves your device.
+            <p class="small">
+                Visual Search runs locally in your web browser. Your image is never uploaded to a server and never leaves your device.
+                Starting a search downloads the required visual analysis model and index to your browser, which caches them for future visits.
             </p>
-            <p id="rl-download-note" class="small mb-3">
-                <strong>One-time download:</strong> Starting a search downloads the visual analysis model and archive index to your browser, which caches them for future visits.
-            </p>
+            <p id="rl-download-note" class="small mb-3"></p>
             <div class="d-flex flex-wrap gap-2">
                 <button id="rl-start-button" class="btn btn-primary" type="button" disabled>
                     Start reverse image search
@@ -211,7 +210,8 @@ permalink: /embeddings.html
                     <h2 class="modal-title h5" id="rl-tips-title">Tips for better visual search results</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body small">
+                <div class="modal-body">
+                    <p>Visual search does not index item metadata (please visit the <a href="{{ '/browse.html' | relative_url }}">Browse and Search page</a> for conventional search), but rather uses a Transformer Vision Model to find visual similarities between images or text-to-image embeddings. Following the tips below will improve your results in visual search of the printer marks.</p>
                     <div class="row g-3">
                         <div class="col-md-6">
                             <ul class="mb-0 ps-3">
@@ -224,7 +224,7 @@ permalink: /embeddings.html
                             <ul class="mb-0 ps-3">
                                 <li class="mb-1"><strong>Keep the mark upright:</strong> Use the <em>Rotate left / right</em> buttons if a smartphone photo appears sideways.</li>
                                 <li class="mb-1"><strong>Try description search too:</strong> If a blind stamp is very faint or differs in style from an inked archive drawing, switching to <em>Search by description</em> (e.g., &ldquo;anchor&rdquo; or &ldquo;baseball cap&rdquo;) often surfaces the match immediately.</li>
-                                <li class="mb-0"><strong>Interpreting percentages:</strong> Match percentages show <em>relative visual ranking</em> within the archive, not proof of identity. Always scan the top 10–12 results and click through to compare alternate views on the item record.</li>
+                                <li class="mb-0"><strong>Interpreting percentages:</strong> Match percentages show <em>relative visual ranking</em> within the archive, not proof of identity. Always scan the results and click through to compare alternate views on the item record.</li>
                             </ul>
                         </div>
                     </div>
